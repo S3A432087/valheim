@@ -1,0 +1,514 @@
+<title>瓦爾海姆食物圖鑑</title>
+<style>
+:root{
+  --ground:#EAEBE3; --panel:#F5F5EF; --panel2:#EFEFE7; --line:#D6D6C8;
+  --ink:#262A22; --muted:#6E7263; --accent:#96700F; --accent-soft:#96700F22;
+  --hp:#A6473D; --st:#8A6D14; --ei:#3D66A0;
+  --hp-bg:#A6473D18; --st-bg:#8A6D1418; --ei-bg:#3D66A018;
+  --chip-meadows:#4E7A3A; --chip-bf:#2F5540; --chip-swamp:#5C5A33; --chip-mtn:#4C7490;
+  --chip-plains:#9A7A25; --chip-mist:#6B5E8E; --chip-ash:#9C4A33;
+  --bad:#8B3A30;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#171A16; --panel:#20241E; --panel2:#262B24; --line:#363B32;
+    --ink:#E6E1CE; --muted:#989C89; --accent:#CFA24A; --accent-soft:#CFA24A22;
+    --hp:#D9796D; --st:#D9BE5E; --ei:#93B8E6;
+    --hp-bg:#D9796D1A; --st-bg:#D9BE5E1A; --ei-bg:#93B8E61A;
+    --chip-meadows:#7FB35F; --chip-bf:#6FA184; --chip-swamp:#A9A567; --chip-mtn:#8FBAD4;
+    --chip-plains:#D4B45C; --chip-mist:#A99BD1; --chip-ash:#D4826B;
+    --bad:#D47264;
+  }
+}
+:root[data-theme="light"]{
+  --ground:#EAEBE3; --panel:#F5F5EF; --panel2:#EFEFE7; --line:#D6D6C8;
+  --ink:#262A22; --muted:#6E7263; --accent:#96700F; --accent-soft:#96700F22;
+  --hp:#A6473D; --st:#8A6D14; --ei:#3D66A0;
+  --hp-bg:#A6473D18; --st-bg:#8A6D1418; --ei-bg:#3D66A018;
+  --chip-meadows:#4E7A3A; --chip-bf:#2F5540; --chip-swamp:#5C5A33; --chip-mtn:#4C7490;
+  --chip-plains:#9A7A25; --chip-mist:#6B5E8E; --chip-ash:#9C4A33;
+  --bad:#8B3A30;
+}
+:root[data-theme="dark"]{
+  --ground:#171A16; --panel:#20241E; --panel2:#262B24; --line:#363B32;
+  --ink:#E6E1CE; --muted:#989C89; --accent:#CFA24A; --accent-soft:#CFA24A22;
+  --hp:#D9796D; --st:#D9BE5E; --ei:#93B8E6;
+  --hp-bg:#D9796D1A; --st-bg:#D9BE5E1A; --ei-bg:#93B8E61A;
+  --chip-meadows:#7FB35F; --chip-bf:#6FA184; --chip-swamp:#A9A567; --chip-mtn:#8FBAD4;
+  --chip-plains:#D4B45C; --chip-mist:#A99BD1; --chip-ash:#D4826B;
+  --bad:#D47264;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  background:var(--ground);
+  background-image:radial-gradient(900px 420px at 50% -80px, var(--accent-soft), transparent 70%);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  font-size:15px; line-height:1.65; margin:0; padding:0 0 90px;
+}
+.wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+header.hero{padding:60px 0 10px; text-align:center}
+.hero .eyebrow{font-size:11.5px; letter-spacing:.34em; color:var(--accent); font-weight:700; text-transform:uppercase}
+.hero h1{
+  font-family:"Noto Serif TC","PMingLiU",serif; font-size:clamp(34px,5.5vw,52px);
+  font-weight:900; margin:.18em 0 .12em; letter-spacing:.06em; text-wrap:balance;
+}
+.hero .runes{
+  color:var(--accent); opacity:.75; letter-spacing:.9em; font-size:13px;
+  margin:6px 0 14px; user-select:none;
+}
+.hero p.sub{color:var(--muted); max-width:44em; margin:0 auto}
+.hero .ver{display:inline-block; margin-top:16px; font-size:12.5px; color:var(--muted);
+  border:1px solid var(--line); border-radius:999px; padding:4px 16px; background:var(--panel)}
+/* sticky controls */
+.controls{
+  position:sticky; top:0; z-index:20;
+  background:color-mix(in srgb, var(--ground) 86%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line); padding:12px 0; margin-top:30px;
+}
+.controls .row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.controls input[type=search]{
+  flex:1 1 220px; min-width:170px; background:var(--panel); color:var(--ink);
+  border:1px solid var(--line); border-radius:999px; padding:8px 18px; font:inherit; font-size:14px;
+}
+.controls input[type=search]::placeholder{color:var(--muted)}
+.controls input[type=search]:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:transparent}
+.fbtn{
+  background:var(--panel); color:var(--muted); border:1px solid var(--line); border-radius:999px;
+  padding:7px 15px; font:inherit; font-size:13.5px; cursor:pointer; font-weight:500;
+  transition:color .15s, border-color .15s, background .15s;
+}
+.fbtn:hover{color:var(--ink); border-color:var(--muted)}
+.fbtn:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+.fbtn.on{background:var(--accent-soft); color:var(--accent); border-color:var(--accent); font-weight:700}
+.bnav{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+.bnav a{
+  font-size:12.5px; text-decoration:none; color:var(--muted); border:1px solid transparent;
+  border-radius:999px; padding:3px 12px;
+}
+.bnav a:hover{color:var(--ink); background:var(--panel); border-color:var(--line)}
+.bnav a:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
+/* intro cards */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin:30px 0 8px}
+.card{
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px 20px;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+}
+.card h3{margin:0 0 8px; font-size:15px; letter-spacing:.02em; color:var(--accent)}
+.card p, .card li{font-size:13.5px; color:var(--muted); margin:0}
+.card ul,.card ol{margin:4px 0 0; padding-left:18px}
+.card li{margin-bottom:4px}
+.card b{color:var(--ink); font-weight:600}
+.card .gold{color:var(--accent); font-weight:700}
+/* biome sections */
+section.biome{
+  margin-top:32px; scroll-margin-top:130px;
+  background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--bc,var(--accent));
+  border-radius:14px; overflow:hidden;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);
+}
+.bhead{
+  display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;
+  padding:18px 24px 14px;
+  background:linear-gradient(100deg, color-mix(in srgb, var(--bc,var(--accent)) 13%, transparent), transparent 65%);
+}
+.bhead h2{
+  font-family:"Noto Serif TC","PMingLiU",serif; font-size:25px; font-weight:900; margin:0;
+  color:var(--bc,var(--ink)); letter-spacing:.06em;
+}
+.bhead .en{color:var(--muted); font-size:12px; letter-spacing:.18em; text-transform:uppercase}
+.bhead .note{color:var(--muted); font-size:13px; margin-left:auto}
+/* per-stage recommended combos */
+.recs{
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  padding:10px 24px 14px;
+}
+.recs .rlabel{font-size:12px; color:var(--muted); letter-spacing:.08em; margin-right:2px}
+.rec{
+  display:inline-flex; align-items:center; gap:8px; font-size:12.5px;
+  border:1px solid color-mix(in srgb, var(--bc,var(--accent)) 35%, var(--line));
+  border-radius:999px; padding:4px 14px 4px 5px;
+  background:var(--panel2); color:var(--ink);
+}
+.rec .role{
+  font-weight:700; font-size:11.5px; color:var(--panel);
+  background:var(--bc,var(--accent)); border-radius:999px; padding:2px 10px;
+  letter-spacing:.05em; white-space:nowrap;
+}
+.tblwrap{overflow-x:auto; border-top:1px solid var(--line)}
+table{border-collapse:collapse; width:100%; min-width:880px; font-size:13.5px}
+th{
+  text-align:left; font-size:11px; letter-spacing:.14em; color:var(--muted); font-weight:700;
+  text-transform:uppercase;
+  padding:11px 12px 8px; border-bottom:1px solid var(--line); white-space:nowrap;
+  background:var(--panel2);
+}
+td{padding:10px 12px; border-bottom:1px solid color-mix(in srgb, var(--line) 55%, transparent); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb, var(--panel2) 45%, transparent)}
+tbody tr:hover{background:color-mix(in srgb, var(--bc,var(--accent)) 8%, transparent)}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.num{font-size:14px}
+/* stat bars painted by JS */
+td.hasbar{
+  background-image:linear-gradient(var(--barc), var(--barc));
+  background-repeat:no-repeat;
+  background-size:var(--w,0%) 3px;
+  background-position:right 12px bottom 7px;
+}
+td.bar-hp{--barc:color-mix(in srgb, var(--hp) 55%, transparent)}
+td.bar-st{--barc:color-mix(in srgb, var(--st) 55%, transparent)}
+td.bar-ei{--barc:color-mix(in srgb, var(--ei) 55%, transparent)}
+.name{font-weight:600; white-space:nowrap}
+.name .en{display:block; font-weight:400; font-size:11.5px; color:var(--muted); letter-spacing:.02em}
+.dot{display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; vertical-align:1px}
+.dot.red{background:var(--hp)} .dot.yellow{background:var(--st)} .dot.blue{background:var(--ei)}
+.dot.white{background:transparent; box-shadow:inset 0 0 0 2px var(--muted)}
+.hpv{color:var(--hp); font-weight:700} .stv{color:var(--st); font-weight:700} .eiv{color:var(--ei); font-weight:700}
+.dim{color:var(--muted)}
+.mats{color:var(--muted); font-size:13px; min-width:230px}
+.mats b{color:var(--ink); font-weight:500}
+.stn{white-space:nowrap; font-size:12.5px; color:var(--muted)}
+.tag{
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em;
+  border-radius:999px; padding:1px 9px; margin-left:6px; vertical-align:1px;
+  background:var(--accent-soft); color:var(--accent);
+}
+.tag.poison{background:transparent; color:var(--bad); border:1px solid var(--bad)}
+.yield{color:var(--accent); font-weight:600; white-space:nowrap; font-size:12px}
+/* endgame combos */
+section.plain{margin-top:40px; scroll-margin-top:130px}
+.phead{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; border-bottom:2px solid var(--accent); padding-bottom:8px}
+.phead h2{font-family:"Noto Serif TC","PMingLiU",serif; font-size:25px; font-weight:900; margin:0; color:var(--accent); letter-spacing:.06em}
+.phead .en{color:var(--muted); font-size:12px; letter-spacing:.18em; text-transform:uppercase}
+.phead .note{color:var(--muted); font-size:13px; margin-left:auto}
+.combos{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:18px}
+.combo{
+  background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  border-top:3px solid var(--cc,var(--accent));
+  box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.combo h4{margin:0 0 8px; font-size:15px; color:var(--cc,var(--ink))}
+.combo ul{margin:0; padding-left:18px; font-size:13.5px; color:var(--ink)}
+.combo li{margin-bottom:2px}
+.combo .sum{margin-top:10px; font-size:12.5px; color:var(--muted); border-top:1px dashed var(--line); padding-top:8px}
+.combo .sum b{color:var(--ink)}
+footer{margin-top:60px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line); padding-top:16px; text-align:center}
+footer a{color:var(--accent)}
+footer .runes{letter-spacing:.7em; opacity:.5; margin-bottom:8px; color:var(--accent)}
+.hidden{display:none !important}
+#noresult{display:none; color:var(--muted); text-align:center; padding:40px 0; font-size:14px}
+</style>
+
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">Valheim · Food Compendium</div>
+  <h1>瓦爾海姆食物圖鑑</h1>
+  <div class="runes" aria-hidden="true">ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ</div>
+  <p class="sub">全 64 種食物與料理：數值、材料、烹飪設施，依生態域進度排列。同時只能吃 <b>3 種不同食物</b>，效果隨時間衰減——快結束時圖示會閃爍，即可補吃。</p>
+  <span class="ver">資料版本：Ashlands + Bog Witch 更新（Deep North 預定 2026/9/9 隨 1.0 推出）</span>
+</header>
+
+<div class="controls">
+  <div class="row">
+    <input type="search" id="q" placeholder="搜尋料理或材料（中英皆可）…" aria-label="搜尋料理">
+    <button class="fbtn on" data-fork="all">全部</button>
+    <button class="fbtn" data-fork="red"><span class="dot red"></span>生命向</button>
+    <button class="fbtn" data-fork="yellow"><span class="dot yellow"></span>耐力向</button>
+    <button class="fbtn" data-fork="blue"><span class="dot blue"></span>魔力向</button>
+    <button class="fbtn" data-fork="white"><span class="dot white"></span>均衡</button>
+  </div>
+  <nav class="bnav">
+    <a href="#meadows">草原</a><a href="#blackforest">黑森林</a><a href="#swamp">沼澤</a>
+    <a href="#mountain">山地</a><a href="#plains">平原</a><a href="#mistlands">迷霧之地</a>
+    <a href="#ashlands">灰燼之地</a><a href="#combos">最強組合</a>
+  </nav>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h3>烹飪設施進度</h3>
+    <ol>
+      <li><b>烤肉架</b>（木×2，需篝火）— 烤基本肉類</li>
+      <li><b>大鍋</b>（錫×10，需火源）— 料理主力，可升到 <b>6 級</b>：香料架→屠夫檯→鍋碗瓢盆→研磨缽→擀麵棍與砧板</li>
+      <li><b>鐵製烤肉架</b>（鐵×15+鎖鏈）— 烤海蛇、洛克斯等大型肉</li>
+      <li><b>石烤爐</b>（鐵+石磚）— 烘烤麵包與派</li>
+      <li><b>食物調理檯</b>（Bog Witch 更新）— 製作麵團、派、甜麵包與宴席</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>宴席（Feast）</h3>
+    <p>Bog Witch 更新新增。在<b>食物調理檯</b>製作後放到地上，全隊共享，每份 <b>10 次</b>取用，血耐平均、持續長達 <b>50 分鐘</b>。特殊香料（林地香草、火熱香料粉等）向沼澤的 <span class="gold">沼澤女巫</span> 商人購買。</p>
+  </div>
+  <div class="card">
+    <h3>吃食策略</h3>
+    <ul>
+      <li><b>打王／下地城</b>：2 紅 + 1 黃（生命撐格擋上限）</li>
+      <li><b>探索採集</b>：2 黃 + 1 紅（耐力跑圖）</li>
+      <li><b>法師</b>：2 藍 + 1 紅（魔力 Eitr 供輸出）</li>
+      <li>別吃：<b>布克莓</b>、<b>腐肉</b>——回復 −100%，持續 15 分</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= MEADOWS ================= -->
+<section class="biome" id="meadows" style="--bc:var(--chip-meadows)">
+  <div class="bhead"><h2>草原</h2><span class="en">Meadows</span><span class="note">開局：採集＋烤肉架</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">開荒餐</span>烤鹿肉＋烤豬肉＋蜂蜜</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="yellow" data-s="覆盆子 raspberries"><td class="name"><span class="dot yellow"></span>覆盆子<span class="en">Raspberries</span></td><td class="num">7</td><td class="num stv">20</td><td class="num dim">—</td><td class="num">1</td><td class="num">10分</td><td class="stn">採集</td><td class="mats">草原灌木叢</td></tr>
+      <tr data-fork="white" data-s="蘑菇 mushroom"><td class="name"><span class="dot white"></span>蘑菇<span class="en">Mushroom</span></td><td class="num">15</td><td class="num">15</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集</td><td class="mats">草原／黑森林地面</td></tr>
+      <tr data-fork="yellow" data-s="蜂蜜 honey"><td class="name"><span class="dot yellow"></span>蜂蜜<span class="en">Honey</span></td><td class="num">8</td><td class="num stv">35</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">蜂窩</td><td class="mats">自建蜂窩產出（廢屋找蜂后）</td></tr>
+      <tr data-fork="red" data-s="烤頸蜥尾 grilled neck tail"><td class="name"><span class="dot red"></span>烤頸蜥尾<span class="en">Grilled neck tail</span></td><td class="num hpv">25</td><td class="num">8</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">烤肉架</td><td class="mats"><b>頸蜥尾</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤豬肉 cooked boar meat"><td class="name"><span class="dot red"></span>烤豬肉<span class="en">Cooked boar meat</span></td><td class="num hpv">30</td><td class="num">10</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">烤肉架</td><td class="mats"><b>豬肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤鹿肉 cooked deer meat"><td class="name"><span class="dot red"></span>烤鹿肉<span class="en">Cooked deer meat</span></td><td class="num hpv">35</td><td class="num">12</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">烤肉架</td><td class="mats"><b>鹿肉</b>×1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= BLACK FOREST ================= -->
+<section class="biome" id="blackforest" style="--bc:var(--chip-bf)">
+  <div class="bhead"><h2>黑森林</h2><span class="en">Black Forest</span><span class="note">解鎖大鍋（錫×10）＋種胡蘿蔔</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">⚔ 打王</span>燉鹿肉＋絞肉醬＋胡蘿蔔湯</span>
+    <span class="rec"><span class="role">🏃 跑圖</span>胡蘿蔔湯＋女王果醬＋燉鹿肉</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="yellow" data-s="藍莓 blueberries"><td class="name"><span class="dot yellow"></span>藍莓<span class="en">Blueberries</span></td><td class="num">8</td><td class="num stv">25</td><td class="num dim">—</td><td class="num">1</td><td class="num">10分</td><td class="stn">採集</td><td class="mats">黑森林灌木叢</td></tr>
+      <tr data-fork="yellow" data-s="黃蘑菇 yellow mushroom"><td class="name"><span class="dot yellow"></span>黃蘑菇<span class="en">Yellow mushroom</span></td><td class="num">10</td><td class="num stv">30</td><td class="num dim">—</td><td class="num">1</td><td class="num">10分</td><td class="stn">採集</td><td class="mats">地穴／洞窟內</td></tr>
+      <tr data-fork="yellow" data-s="胡蘿蔔 carrot"><td class="name"><span class="dot yellow"></span>胡蘿蔔<span class="en">Carrot</span></td><td class="num">10</td><td class="num stv">32</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">耕種</td><td class="mats">胡蘿蔔種子（黑森林野生）</td></tr>
+      <tr data-fork="white" data-s="豬肉乾 boar jerky"><td class="name"><span class="dot white"></span>豬肉乾<span class="en">Boar jerky</span> <span class="yield">×2</span></td><td class="num">23</td><td class="num">23</td><td class="num dim">—</td><td class="num">2</td><td class="num">30分</td><td class="stn">大鍋 1</td><td class="mats"><b>豬肉</b>×1、<b>蜂蜜</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤熊肉 cooked bear meat bjorn"><td class="name"><span class="dot red"></span>烤熊肉<span class="en">Cooked bear meat</span> <span class="tag">新</span></td><td class="num hpv">40</td><td class="num">13</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">烤肉架</td><td class="mats"><b>熊肉</b>×1（獵熊取得）</td></tr>
+      <tr data-fork="red" data-s="絞肉醬 minced meat sauce"><td class="name"><span class="dot red"></span>絞肉醬<span class="en">Minced meat sauce</span></td><td class="num hpv">40</td><td class="num">13</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 1</td><td class="mats"><b>豬肉</b>×1、<b>頸蜥尾</b>×1、<b>胡蘿蔔</b>×1</td></tr>
+      <tr data-fork="yellow" data-s="女王果醬 queens jam"><td class="name"><span class="dot yellow"></span>女王果醬<span class="en">Queen's jam</span> <span class="yield">×4</span></td><td class="num">14</td><td class="num stv">40</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">大鍋 1</td><td class="mats"><b>覆盆子</b>×8、<b>藍莓</b>×6</td></tr>
+      <tr data-fork="yellow" data-s="胡蘿蔔湯 carrot soup"><td class="name"><span class="dot yellow"></span>胡蘿蔔湯<span class="en">Carrot soup</span></td><td class="num">15</td><td class="num stv">45</td><td class="num dim">—</td><td class="num">2</td><td class="num">25分</td><td class="stn">大鍋 1</td><td class="mats"><b>蘑菇</b>×1、<b>胡蘿蔔</b>×3</td></tr>
+      <tr data-fork="red" data-s="燉鹿肉 deer stew"><td class="name"><span class="dot red"></span>燉鹿肉<span class="en">Deer stew</span></td><td class="num hpv">45</td><td class="num">15</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 1</td><td class="mats"><b>烤鹿肉</b>×1、<b>藍莓</b>×1、<b>胡蘿蔔</b>×1</td></tr>
+      <tr data-fork="white" data-s="布克莓 bukeperries 毒"><td class="name"><span class="dot white"></span>布克莓<span class="en">Bukeperries</span> <span class="tag poison">別吃</span></td><td class="num dim" colspan="2">回復 −100%</td><td class="num dim">—</td><td class="num dim">0</td><td class="num">15分</td><td class="stn">敵人掉落</td><td class="mats">灰矮人薩滿／伏林薩滿掉落</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= SWAMP ================= -->
+<section class="biome" id="swamp" style="--bc:var(--chip-swamp)">
+  <div class="bhead"><h2>沼澤</h2><span class="en">Swamp</span><span class="note">大鍋升 2 級（香料架）＋種蕪菁；沼澤女巫在此</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">⚔ 打王</span>海蛇燉湯＋香腸＋黑湯</span>
+    <span class="rec"><span class="role">🏃 跑圖</span>蕪菁燉湯＋淤泥奶昔＋香腸</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="red" data-s="烤魚 cooked fish"><td class="name"><span class="dot red"></span>烤魚<span class="en">Cooked fish</span></td><td class="num hpv">45</td><td class="num">15</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">烤肉架</td><td class="mats"><b>生魚</b>×1（釣魚）</td></tr>
+      <tr data-fork="yellow" data-s="淤泥奶昔 muckshake"><td class="name"><span class="dot yellow"></span>淤泥奶昔<span class="en">Muckshake</span></td><td class="num">16</td><td class="num stv">50</td><td class="num dim">—</td><td class="num">1</td><td class="num">20分</td><td class="stn">大鍋 2</td><td class="mats"><b>軟泥</b>×1、<b>覆盆子</b>×2、<b>藍莓</b>×2</td></tr>
+      <tr data-fork="red" data-s="黑湯 black soup"><td class="name"><span class="dot red"></span>黑湯<span class="en">Black soup</span></td><td class="num hpv">50</td><td class="num">17</td><td class="num dim">—</td><td class="num">3</td><td class="num">20分</td><td class="stn">大鍋 2</td><td class="mats"><b>血袋</b>×1、<b>蜂蜜</b>×1、<b>蕪菁</b>×1</td></tr>
+      <tr data-fork="yellow" data-s="蕪菁燉湯 turnip stew"><td class="name"><span class="dot yellow"></span>蕪菁燉湯<span class="en">Turnip stew</span></td><td class="num">18</td><td class="num stv">55</td><td class="num dim">—</td><td class="num">2</td><td class="num">25分</td><td class="stn">大鍋 2</td><td class="mats"><b>豬肉</b>×1、<b>蕪菁</b>×3</td></tr>
+      <tr data-fork="red" data-s="香腸 sausages"><td class="name"><span class="dot red"></span>香腸<span class="en">Sausages</span> <span class="yield">×4</span></td><td class="num hpv">55</td><td class="num">18</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 2</td><td class="mats"><b>內臟</b>×4、<b>豬肉</b>×1、<b>薊草</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤海蛇肉 cooked serpent meat"><td class="name"><span class="dot red"></span>烤海蛇肉<span class="en">Cooked serpent meat</span></td><td class="num hpv">70</td><td class="num">23</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>海蛇肉</b>×1（海上獵蛇）</td></tr>
+      <tr data-fork="red" data-s="海蛇燉湯 serpent stew"><td class="name"><span class="dot red"></span>海蛇燉湯<span class="en">Serpent stew</span></td><td class="num hpv">80</td><td class="num">26</td><td class="num dim">—</td><td class="num">4</td><td class="num">30分</td><td class="stn">大鍋 2</td><td class="mats"><b>烤海蛇肉</b>×1、<b>蘑菇</b>×1、<b>蜂蜜</b>×2</td></tr>
+      <tr data-fork="white" data-s="草原烤全豬 whole roasted meadow boar feast 宴席"><td class="name"><span class="dot white"></span>草原烤全豬<span class="en">Whole roasted Meadow boar</span> <span class="tag">宴席</span></td><td class="num">35</td><td class="num">35</td><td class="num dim">—</td><td class="num">2</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>烤鹿肉</b>×2、<b>烤豬肉</b>×5、<b>蒲公英</b>×4、<b>林地香草</b>×1</td></tr>
+      <tr data-fork="white" data-s="黑森林自助拼盤 black forest buffet platter feast 宴席"><td class="name"><span class="dot white"></span>黑森林自助拼盤<span class="en">Black Forest buffet platter</span> <span class="tag">宴席</span></td><td class="num">35</td><td class="num">35</td><td class="num dim">—</td><td class="num">3</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>燉鹿肉</b>×3、<b>薊草</b>×5、<b>女王果醬</b>×4、<b>林地香草</b>×1</td></tr>
+      <tr data-fork="white" data-s="沼澤居民美饌 swamp dwellers delight feast 宴席"><td class="name"><span class="dot white"></span>沼澤居民美饌<span class="en">Swamp dweller's delight</span> <span class="tag">宴席</span></td><td class="num">35</td><td class="num">35</td><td class="num dim">—</td><td class="num">3</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>香腸</b>×8、<b>血袋</b>×4、<b>蕪菁燉湯</b>×2、<b>林地香草</b>×1</td></tr>
+      <tr data-fork="white" data-s="水手的恩賜 sailors bounty feast 宴席"><td class="name"><span class="dot white"></span>水手的恩賜<span class="en">Sailor's bounty</span> <span class="tag">宴席</span></td><td class="num">45</td><td class="num">45</td><td class="num dim">—</td><td class="num">3</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>烤魚</b>×5、<b>薊草</b>×4、<b>烤海蛇肉</b>×2、<b>航海者香草</b>×1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= MOUNTAIN ================= -->
+<section class="biome" id="mountain" style="--bc:var(--chip-mtn)">
+  <div class="bhead"><h2>山地</h2><span class="en">Mountain</span><span class="note">大鍋升 3 級（屠夫檯）＋種洋蔥</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">⚔ 打王</span>海蛇燉湯＋狼肉串＋香腸</span>
+    <span class="rec"><span class="role">🏃 跑圖</span>眼球冰淇淋＋洋蔥湯＋狼肉串</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="yellow" data-s="洋蔥 onion"><td class="name"><span class="dot yellow"></span>洋蔥<span class="en">Onion</span></td><td class="num">13</td><td class="num stv">40</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">耕種</td><td class="mats">洋蔥種子（山上木屋寶箱）</td></tr>
+      <tr data-fork="red" data-s="烤狼肉 cooked wolf meat"><td class="name"><span class="dot red"></span>烤狼肉<span class="en">Cooked wolf meat</span></td><td class="num hpv">45</td><td class="num">15</td><td class="num dim">—</td><td class="num">3</td><td class="num">20分</td><td class="stn">烤肉架</td><td class="mats"><b>狼肉</b>×1</td></tr>
+      <tr data-fork="white" data-s="狼肉乾 wolf jerky"><td class="name"><span class="dot white"></span>狼肉乾<span class="en">Wolf jerky</span> <span class="yield">×2</span></td><td class="num">33</td><td class="num">33</td><td class="num dim">—</td><td class="num">3</td><td class="num">30分</td><td class="stn">大鍋 3</td><td class="mats"><b>狼肉</b>×1、<b>蜂蜜</b>×1</td></tr>
+      <tr data-fork="yellow" data-s="洋蔥湯 onion soup"><td class="name"><span class="dot yellow"></span>洋蔥湯<span class="en">Onion soup</span></td><td class="num">20</td><td class="num stv">60</td><td class="num dim">—</td><td class="num">1</td><td class="num">20分</td><td class="stn">大鍋 2</td><td class="mats"><b>洋蔥</b>×3</td></tr>
+      <tr data-fork="red" data-s="狼肉串 wolf skewer"><td class="name"><span class="dot red"></span>狼肉串<span class="en">Wolf skewer</span></td><td class="num hpv">65</td><td class="num">21</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 3</td><td class="mats"><b>狼肉</b>×1、<b>蘑菇</b>×2、<b>洋蔥</b>×1</td></tr>
+      <tr data-fork="yellow" data-s="眼球冰淇淋 eyescream"><td class="name"><span class="dot yellow"></span>眼球冰淇淋<span class="en">Eyescream</span></td><td class="num">21</td><td class="num stv">65</td><td class="num dim">—</td><td class="num">1</td><td class="num">25分</td><td class="stn">大鍋 3</td><td class="mats"><b>灰矮人之眼</b>×3、<b>冷凍腺體</b>×1</td></tr>
+      <tr data-fork="white" data-s="山嶺伐木工燉菜 hearty mountain loggers stew feast 宴席"><td class="name"><span class="dot white"></span>山嶺伐木工燉菜<span class="en">Hearty Mountain logger's stew</span> <span class="tag">宴席</span></td><td class="num">45</td><td class="num">45</td><td class="num dim">—</td><td class="num">3</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>狼肉串</b>×2、<b>洋蔥湯</b>×3、<b>胡蘿蔔</b>×4、<b>山巔胡椒粉</b>×1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= PLAINS ================= -->
+<section class="biome" id="plains" style="--bc:var(--chip-plains)">
+  <div class="bhead"><h2>平原</h2><span class="en">Plains</span><span class="note">大鍋升 4 級（鍋碗瓢盆）＋石烤爐＋種大麥；風車磨大麥粉</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">⚔ 打王</span>洛克斯肉派＋魚肉捲＋海蛇燉湯</span>
+    <span class="rec"><span class="role">🏃 跑圖</span>血布丁＋麵包＋洛克斯肉派</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="yellow" data-s="雲莓 cloudberries"><td class="name"><span class="dot yellow"></span>雲莓<span class="en">Cloudberries</span></td><td class="num">13</td><td class="num stv">40</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集</td><td class="mats">平原地面成片生長</td></tr>
+      <tr data-fork="red" data-s="水煮蛋 cooked egg"><td class="name"><span class="dot red"></span>水煮蛋<span class="en">Cooked egg</span></td><td class="num hpv">35</td><td class="num">12</td><td class="num dim">—</td><td class="num">2</td><td class="num">20分</td><td class="stn">大鍋 1</td><td class="mats"><b>蛋</b>×1（商人買蛋→養雞）</td></tr>
+      <tr data-fork="red" data-s="烤洛克斯肉 cooked lox meat"><td class="name"><span class="dot red"></span>烤洛克斯肉<span class="en">Cooked lox meat</span></td><td class="num hpv">50</td><td class="num">16</td><td class="num dim">—</td><td class="num">4</td><td class="num">20分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>洛克斯肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤雞肉 cooked chicken meat"><td class="name"><span class="dot red"></span>烤雞肉<span class="en">Cooked chicken meat</span></td><td class="num hpv">60</td><td class="num">20</td><td class="num dim">—</td><td class="num">5</td><td class="num">20分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>雞肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="魚肉捲 fish wraps"><td class="name"><span class="dot red"></span>魚肉捲<span class="en">Fish wraps</span></td><td class="num hpv">70</td><td class="num">23</td><td class="num dim">—</td><td class="num">4</td><td class="num">25分</td><td class="stn">大鍋 4</td><td class="mats"><b>烤魚</b>×2、<b>大麥粉</b>×4</td></tr>
+      <tr data-fork="red" data-s="洛克斯肉派 lox meat pie"><td class="name"><span class="dot red"></span>洛克斯肉派<span class="en">Lox meat pie</span></td><td class="num hpv">75</td><td class="num">24</td><td class="num dim">—</td><td class="num">4</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>大麥粉</b>×4、<b>雲莓</b>×2、<b>洛克斯肉</b>×2</td></tr>
+      <tr data-fork="yellow" data-s="血布丁 blood pudding"><td class="name"><span class="dot yellow"></span>血布丁<span class="en">Blood pudding</span></td><td class="num">25</td><td class="num stv">75</td><td class="num dim">—</td><td class="num">2</td><td class="num">30分</td><td class="stn">大鍋 4</td><td class="mats"><b>薊草</b>×2、<b>血袋</b>×2、<b>大麥粉</b>×4</td></tr>
+      <tr data-fork="yellow" data-s="麵包 bread"><td class="name"><span class="dot yellow"></span>麵包<span class="en">Bread</span> <span class="yield">×2</span></td><td class="num">23</td><td class="num stv">70</td><td class="num dim">—</td><td class="num">2</td><td class="num">25分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>麵團</b>×1（大麥粉×10 → 麵團×2）</td></tr>
+      <tr data-fork="white" data-s="糖霜甜麵包 frosted sweetbread"><td class="name"><span class="dot white"></span>糖霜甜麵包<span class="en">Frosted sweetbread</span> <span class="yield">×2</span></td><td class="num">43</td><td class="num">43</td><td class="num dim">—</td><td class="num">2</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats">未烤甜麵包：<b>雲莓</b>×2、<b>蛋</b>×1、<b>大麥粉</b>×1、<b>蜂蜜</b>×1</td></tr>
+      <tr data-fork="white" data-s="平原派野餐 plains pie picnic feast 宴席"><td class="name"><span class="dot white"></span>平原派野餐<span class="en">Plains pie picnic</span> <span class="tag">宴席</span></td><td class="num">55</td><td class="num">55</td><td class="num dim">—</td><td class="num">4</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>麵包</b>×3、<b>洛克斯肉派</b>×2、<b>雲莓</b>×5、<b>草原藥草收成</b>×1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= MISTLANDS ================= -->
+<section class="biome" id="mistlands" style="--bc:var(--chip-mist)">
+  <div class="bhead"><h2>迷霧之地</h2><span class="en">Mistlands</span><span class="note">大鍋升 5 級（研磨缽）；魔力 Eitr 食物登場</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">⚔ 戰士</span>至尊迷霧兔＋蜜汁烤雞＋蘑菇歐姆蛋</span>
+    <span class="rec"><span class="role">🏃 跑圖</span>魚肉麵包＋蘑菇歐姆蛋＋至尊迷霧兔</span>
+    <span class="rec"><span class="role">🔮 法師</span>搜尋者肉凍＋世界樹麥粥＋至尊迷霧兔</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="white" data-s="魔法蕈 magecap"><td class="name"><span class="dot white"></span>魔法蕈<span class="en">Magecap</span></td><td class="num">25</td><td class="num">25</td><td class="num eiv">25</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集/耕種</td><td class="mats">迷霧之地地面，可再種植</td></tr>
+      <tr data-fork="white" data-s="約頓菇 jotun puffs"><td class="name"><span class="dot white"></span>約頓菇<span class="en">Jotun puffs</span></td><td class="num">25</td><td class="num">25</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集/耕種</td><td class="mats">迷霧之地地面，可再種植</td></tr>
+      <tr data-fork="red" data-s="烤搜尋者肉 cooked seeker meat"><td class="name"><span class="dot red"></span>烤搜尋者肉<span class="en">Cooked seeker meat</span></td><td class="num hpv">60</td><td class="num">20</td><td class="num dim">—</td><td class="num">5</td><td class="num">20分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>搜尋者肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤兔肉 cooked hare meat"><td class="name"><span class="dot red"></span>烤兔肉<span class="en">Cooked hare meat</span></td><td class="num hpv">60</td><td class="num">20</td><td class="num dim">—</td><td class="num">5</td><td class="num">20分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>兔肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤肉拼盤 meat platter"><td class="name"><span class="dot red"></span>烤肉拼盤<span class="en">Meat platter</span></td><td class="num hpv">80</td><td class="num">26</td><td class="num dim">—</td><td class="num">5</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>搜尋者肉</b>×1、<b>洛克斯肉</b>×1、<b>兔肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="蜜汁烤雞 honey glazed chicken"><td class="name"><span class="dot red"></span>蜜汁烤雞<span class="en">Honey glazed chicken</span></td><td class="num hpv">80</td><td class="num">26</td><td class="num dim">—</td><td class="num">5</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>雞肉</b>×1、<b>蜂蜜</b>×3、<b>約頓菇</b>×2</td></tr>
+      <tr data-fork="red" data-s="至尊迷霧兔 misthare supreme"><td class="name"><span class="dot red"></span>至尊迷霧兔<span class="en">Misthare supreme</span></td><td class="num hpv">85</td><td class="num">28</td><td class="num dim">—</td><td class="num">5</td><td class="num">25分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>兔肉</b>×1、<b>約頓菇</b>×3、<b>胡蘿蔔</b>×2</td></tr>
+      <tr data-fork="yellow" data-s="沙拉 salad"><td class="name"><span class="dot yellow"></span>沙拉<span class="en">Salad</span> <span class="yield">×3</span></td><td class="num">26</td><td class="num stv">80</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 5</td><td class="mats"><b>約頓菇</b>×3、<b>洋蔥</b>×3、<b>雲莓</b>×3</td></tr>
+      <tr data-fork="yellow" data-s="蘑菇歐姆蛋 mushroom omelette"><td class="name"><span class="dot yellow"></span>蘑菇歐姆蛋<span class="en">Mushroom omelette</span></td><td class="num">28</td><td class="num stv">85</td><td class="num dim">—</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 5</td><td class="mats"><b>蛋</b>×3、<b>約頓菇</b>×3</td></tr>
+      <tr data-fork="yellow" data-s="魚肉麵包 fish n bread anglerfish"><td class="name"><span class="dot yellow"></span>魚肉麵包<span class="en">Fish 'n' bread</span></td><td class="num">30</td><td class="num stv">90</td><td class="num dim">—</td><td class="num">3</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>鮟鱇魚</b>×1、<b>麵團</b>×2</td></tr>
+      <tr data-fork="blue" data-s="鑲餡蘑菇 stuffed mushroom"><td class="name"><span class="dot blue"></span>鑲餡蘑菇<span class="en">Stuffed mushroom</span></td><td class="num">25</td><td class="num">12</td><td class="num eiv">75</td><td class="num">3</td><td class="num">25分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>魔法蕈</b>×3、<b>血塊</b>×1、<b>蕪菁</b>×2</td></tr>
+      <tr data-fork="blue" data-s="世界樹麥粥 yggdrasil porridge"><td class="name"><span class="dot blue"></span>世界樹麥粥<span class="en">Yggdrasil porridge</span></td><td class="num">27</td><td class="num">13</td><td class="num eiv">80</td><td class="num">3</td><td class="num">25分</td><td class="stn">大鍋 5</td><td class="mats"><b>樹液</b>×4、<b>大麥</b>×3、<b>蜂王漿</b>×2</td></tr>
+      <tr data-fork="blue" data-s="搜尋者肉凍 seeker aspic"><td class="name"><span class="dot blue"></span>搜尋者肉凍<span class="en">Seeker aspic</span> <span class="yield">×2</span></td><td class="num">28</td><td class="num">14</td><td class="num eiv">85</td><td class="num">3</td><td class="num">30分</td><td class="stn">大鍋 5</td><td class="mats"><b>搜尋者肉</b>×2、<b>魔法蕈</b>×2、<b>蜂王漿</b>×2</td></tr>
+      <tr data-fork="white" data-s="迷霧之地蘑菇盛宴 mushrooms galore feast 宴席"><td class="name"><span class="dot white"></span>迷霧之地蘑菇盛宴<span class="en">Mushrooms galore á la Mistlands</span> <span class="tag">宴席</span></td><td class="num">65</td><td class="num">65</td><td class="num eiv">33</td><td class="num">5</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>至尊迷霧兔</b>×1、<b>烤搜尋者肉</b>×3、<b>世界樹麥粥</b>×1、<b>隱丘香草</b>×1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= ASHLANDS ================= -->
+<section class="biome" id="ashlands" style="--bc:var(--chip-ash)">
+  <div class="bhead"><h2>灰燼之地</h2><span class="en">Ashlands</span><span class="note">大鍋升 6 級（擀麵棍與砧板）；目前版本頂級食物</span></div>
+  <div class="recs"><span class="rlabel">本階段最強</span>
+    <span class="rec"><span class="role">⚔ 戰士</span>香辣派＋搗肉泥＋火熱燉肉</span>
+    <span class="rec"><span class="role">🏃 跑圖</span>烤脆皮派＋灼熱雜燴＋魚肉麵包</span>
+    <span class="rec"><span class="role">🔮 法師</span>醃漬時蔬＋氣泡蘑菇昔＋搜尋者肉凍</span>
+  </div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>料理</th><th class="num">生命</th><th class="num">耐力</th><th class="num">魔力</th><th class="num">回血/t</th><th class="num">時間</th><th>設施</th><th>材料 / 來源</th></tr></thead>
+    <tbody>
+      <tr data-fork="white" data-s="煙霧蕈 smoke puff"><td class="name"><span class="dot white"></span>煙霧蕈<span class="en">Smoke puff</span></td><td class="num">15</td><td class="num">15</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集</td><td class="mats">灰燼之地地面</td></tr>
+      <tr data-fork="white" data-s="蕨菜芽 fiddlehead"><td class="name"><span class="dot white"></span>蕨菜芽<span class="en">Fiddlehead</span></td><td class="num">30</td><td class="num">30</td><td class="num dim">—</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集</td><td class="mats">灰燼之地地面</td></tr>
+      <tr data-fork="white" data-s="藤蔓莓串 vineberry cluster"><td class="name"><span class="dot white"></span>藤蔓莓串<span class="en">Vineberry cluster</span></td><td class="num">30</td><td class="num">30</td><td class="num eiv">30</td><td class="num">1</td><td class="num">15分</td><td class="stn">採集/耕種</td><td class="mats">藤蔓莓種子可種植</td></tr>
+      <tr data-fork="red" data-s="烤灰燼蜥尾 cooked asksvin tail"><td class="name"><span class="dot red"></span>烤灰燼蜥尾<span class="en">Cooked asksvin tail</span></td><td class="num hpv">70</td><td class="num">24</td><td class="num dim">—</td><td class="num">6</td><td class="num">20分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>灰燼蜥尾</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤禿鷲肉 cooked volture meat"><td class="name"><span class="dot red"></span>烤禿鷲肉<span class="en">Cooked volture meat</span></td><td class="num hpv">70</td><td class="num">24</td><td class="num dim">—</td><td class="num">6</td><td class="num">20分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>禿鷲肉</b>×1</td></tr>
+      <tr data-fork="red" data-s="烤骨顎魚肉 cooked bonemaw meat"><td class="name"><span class="dot red"></span>烤骨顎魚肉<span class="en">Cooked bonemaw meat</span></td><td class="num hpv">90</td><td class="num">30</td><td class="num dim">—</td><td class="num">6</td><td class="num">25分</td><td class="stn">鐵製烤肉架</td><td class="mats"><b>骨顎魚肉</b>×1（獵骨顎巨蛇）</td></tr>
+      <tr data-fork="red" data-s="火熱燉肉 fiery svinstew"><td class="name"><span class="dot red"></span>火熱燉肉<span class="en">Fiery svinstew</span></td><td class="num hpv">95</td><td class="num">32</td><td class="num dim">—</td><td class="num">6</td><td class="num">25分</td><td class="stn">大鍋 5</td><td class="mats"><b>灰燼蜥尾</b>×1、<b>藤蔓莓串</b>×2、<b>煙霧蕈</b>×1</td></tr>
+      <tr data-fork="red" data-s="搗肉泥 mashed meat"><td class="name"><span class="dot red"></span>搗肉泥<span class="en">Mashed meat</span></td><td class="num hpv">100</td><td class="num">34</td><td class="num dim">—</td><td class="num">6</td><td class="num">25分</td><td class="stn">大鍋 6</td><td class="mats"><b>灰燼蜥尾</b>×1、<b>禿鷲肉</b>×1、<b>蕨菜芽</b>×1</td></tr>
+      <tr data-fork="red" data-s="香辣派 piquant pie"><td class="name"><span class="dot red"></span>香辣派<span class="en">Piquant pie</span></td><td class="num hpv">105</td><td class="num">35</td><td class="num dim">—</td><td class="num">6</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>灰燼蜥尾</b>×2、<b>藤蔓莓串</b>×2、<b>大麥粉</b>×4</td></tr>
+      <tr data-fork="yellow" data-s="辣味果醬 spicy marmalade"><td class="name"><span class="dot yellow"></span>辣味果醬<span class="en">Spicy marmalade</span></td><td class="num">30</td><td class="num stv">90</td><td class="num dim">—</td><td class="num">4</td><td class="num">25分</td><td class="stn">大鍋 5</td><td class="mats"><b>藤蔓莓串</b>×3、<b>蜂蜜</b>×1、<b>蕨菜芽</b>×1</td></tr>
+      <tr data-fork="yellow" data-s="灼熱雜燴 scorching medley"><td class="name"><span class="dot yellow"></span>灼熱雜燴<span class="en">Scorching medley</span> <span class="yield">×3</span></td><td class="num">32</td><td class="num stv">95</td><td class="num dim">—</td><td class="num">4</td><td class="num">25分</td><td class="stn">大鍋 6</td><td class="mats"><b>約頓菇</b>×3、<b>洋蔥</b>×3、<b>蕨菜芽</b>×3</td></tr>
+      <tr data-fork="yellow" data-s="烤脆皮派 roasted crust pie"><td class="name"><span class="dot yellow"></span>烤脆皮派<span class="en">Roasted crust pie</span></td><td class="num">34</td><td class="num stv">100</td><td class="num dim">—</td><td class="num">4</td><td class="num">30分</td><td class="stn">調理檯＋石烤爐</td><td class="mats"><b>禿鷲蛋</b>×1、<b>藤蔓莓串</b>×2、<b>大麥粉</b>×4</td></tr>
+      <tr data-fork="blue" data-s="滋滋莓果湯 sizzling berry broth"><td class="name"><span class="dot blue"></span>滋滋莓果湯<span class="en">Sizzling berry broth</span></td><td class="num">28</td><td class="num">14</td><td class="num eiv">85</td><td class="num">4</td><td class="num">25分</td><td class="stn">大鍋 5</td><td class="mats"><b>樹液</b>×3、<b>藤蔓莓串</b>×2、<b>蕨菜芽</b>×2</td></tr>
+      <tr data-fork="blue" data-s="氣泡蘑菇昔 sparkling shroomshake"><td class="name"><span class="dot blue"></span>氣泡蘑菇昔<span class="en">Sparkling shroomshake</span></td><td class="num">30</td><td class="num">15</td><td class="num eiv">90</td><td class="num">4</td><td class="num">25分</td><td class="stn">大鍋 6</td><td class="mats"><b>樹液</b>×4、<b>魔法蕈</b>×2、<b>藤蔓莓串</b>×2、<b>煙霧蕈</b>×2</td></tr>
+      <tr data-fork="blue" data-s="醃漬時蔬 marinated greens"><td class="name"><span class="dot blue"></span>醃漬時蔬<span class="en">Marinated greens</span></td><td class="num">32</td><td class="num">16</td><td class="num eiv">95</td><td class="num">4</td><td class="num">30分</td><td class="stn">大鍋 6</td><td class="mats"><b>樹液</b>×3、<b>魔法蕈</b>×2、<b>蕨菜芽</b>×2、<b>煙霧蕈</b>×2</td></tr>
+      <tr data-fork="white" data-s="灰燼之地美食碗 ashlands gourmet bowl feast 宴席"><td class="name"><span class="dot white"></span>灰燼之地美食碗<span class="en">Ashlands gourmet bowl</span> <span class="tag">宴席</span></td><td class="num">75</td><td class="num">75</td><td class="num eiv">38</td><td class="num">6</td><td class="num">50分</td><td class="stn">食物調理檯</td><td class="mats"><b>烤灰燼蜥尾</b>×3、<b>藤蔓莓串</b>×5、<b>灼熱雜燴</b>×2、<b>火熱香料粉</b>×1</td></tr>
+      <tr data-fork="white" data-s="腐肉 rotten meat 毒"><td class="name"><span class="dot white"></span>腐肉<span class="en">Rotten meat</span> <span class="tag poison">別吃</span></td><td class="num dim" colspan="2">回復 −100%</td><td class="num dim">—</td><td class="num dim">0</td><td class="num">15分</td><td class="stn">敵人掉落</td><td class="mats">腐穴／邪物掉落</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<p id="noresult">找不到符合的料理。</p>
+
+<!-- ================= COMBOS ================= -->
+<section class="plain" id="combos">
+  <div class="phead"><h2>目前版本最強組合</h2><span class="en">Endgame Combos</span><span class="note">三格食物的極限吃法（灰燼之地素材）</span></div>
+  <div class="combos">
+    <div class="combo" style="--cc:var(--hp)">
+      <h4>極限生命 300 血</h4>
+      <ul><li>香辣派</li><li>搗肉泥</li><li>火熱燉肉</li></ul>
+      <p class="sum">初始 <b>+300 生命 / +101 耐力</b>，戰士打王首選</p>
+    </div>
+    <div class="combo" style="--cc:var(--st)">
+      <h4>極限耐力 285 耐</h4>
+      <ul><li>烤脆皮派</li><li>灼熱雜燴</li><li>魚肉麵包（多5分）或 辣味果醬（回血+1）</li></ul>
+      <p class="sum">初始 <b>+96 生命 / +285 耐力</b>，跑圖與弓手</p>
+    </div>
+    <div class="combo" style="--cc:var(--ei)">
+      <h4>極限魔力 270 魔</h4>
+      <ul><li>醃漬時蔬</li><li>氣泡蘑菇昔</li><li>搜尋者肉凍（多5分）或 滋滋莓果湯（回血+1）</li></ul>
+      <p class="sum">初始 <b>+90 生命 / +45 耐力 / +270 魔力</b>，法師標配</p>
+    </div>
+    <div class="combo" style="--cc:var(--accent)">
+      <h4>均衡型（偏血）</h4>
+      <ul><li>香辣派</li><li>搗肉泥</li><li>烤脆皮派</li></ul>
+      <p class="sum">初始 <b>+239 生命 / +169 耐力</b>，總量全遊戲最高之一</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="runes" aria-hidden="true">ᛉ ᛟ ᚹ</div>
+  數值取自 <a href="https://valheim.fandom.com/wiki/Food">Valheim Wiki（Fandom）</a>，2026-07 版本（Ashlands + Bog Witch）。回血/t = 每 10 秒回復生命；「×N」= 一次製作產出份數；大鍋 N = 需大鍋升級至 N 級。
+</footer>
+</div>
+
+<script>
+(function(){
+  var q = document.getElementById('q');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.biome')).filter(function(s){return s.querySelector('tbody')});
+  var noresult = document.getElementById('noresult');
+  var fork = 'all';
+  // paint stat bars under 生命/耐力/魔力 numbers, scaled to the game's max values
+  rows.forEach(function(r){
+    var tds = r.querySelectorAll('td');
+    [[1,'bar-hp',110],[2,'bar-st',105],[3,'bar-ei',100]].forEach(function(s){
+      var c = tds[s[0]];
+      if (!c || c.colSpan > 1) return;
+      var v = parseInt(c.textContent, 10);
+      if (isNaN(v) || v <= 0) return;
+      c.classList.add('hasbar', s[1]);
+      c.style.setProperty('--w', Math.min(100, Math.round(v / s[2] * 100)) + '%');
+    });
+  });
+  function apply(){
+    var text = q.value.trim().toLowerCase();
+    var any = false;
+    rows.forEach(function(r){
+      var okFork = (fork === 'all') || (r.getAttribute('data-fork') === fork);
+      var hay = (r.getAttribute('data-s') + ' ' + r.textContent).toLowerCase();
+      var okText = !text || hay.indexOf(text) !== -1;
+      var show = okFork && okText;
+      r.classList.toggle('hidden', !show);
+      if (show) any = true;
+    });
+    sections.forEach(function(s){
+      var visible = s.querySelectorAll('tbody tr:not(.hidden)').length > 0;
+      s.classList.toggle('hidden', !visible);
+    });
+    noresult.style.display = any ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      fork = b.getAttribute('data-fork');
+      apply();
+    });
+  });
+})();
+</script>

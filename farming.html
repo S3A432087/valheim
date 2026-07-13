@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆農耕種植全攻略</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+.divider{border:none; border-top:1px solid var(--line); margin:40px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>瓦爾海姆農耕種植全攻略</h1>
+  <p class="sub">從耕地棒入門到全作物圖鑑：胡蘿蔔、蕪菁、洋蔥、大麥亞麻、迷霧之地菇類與灰燼之地作物，加上種樹造林、養蜂與高效農場配置。內容涵蓋至灰燼之地（Ashlands）版本。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#basics">耕作入門</a>
+  <a href="#crops">🌾 作物圖鑑</a>
+  <a href="#tree">🌲 種樹造林</a>
+  <a href="#bee">🐝 養蜂</a>
+  <a href="#farm">農場配置</a>
+  <a href="#faq">常見問題</a>
+</nav>
+
+<h2 id="basics">一、耕作入門<span class="zh-en">一支耕地棒開啟畜牧之外的另一條糧食線</span></h2>
+<p>瓦爾海姆的農耕核心工具是<strong>耕地棒（Cultivator）</strong>，進入青銅時期就能解鎖：在鍛造台用<strong>核心木×5＋青銅×5</strong>製作。也就是說，打完第一王、下黑森林挖到銅錫之後，第一批裝備就該包含它。</p>
+<h3>基本操作</h3>
+<ol>
+  <li>手持耕地棒按滑鼠右鍵開選單，選擇「<strong>耕田</strong>」模式，左鍵把地面耙成深色耕地（要在工作台範圍內）。</li>
+  <li>選單切到你要種的<strong>種子／作物</strong>，對著耕地左鍵種下。</li>
+  <li>等待成熟後按 <kbd>E</kbd> 採收。作物成熟後<strong>不會枯萎腐爛</strong>，可以放著當倉庫，想吃再收。</li>
+</ol>
+<h3>作物生長三條件</h3>
+<ul>
+  <li><strong>間距</strong>——種太密會顯示「需要更多空間」，那株會永遠長不大。每株之間留約半個身位；用建築格線感覺「一格一株」最保險。</li>
+  <li><strong>露天日照</strong>——作物上方不能有屋頂遮蔽，蓋在室內或屋簷下不會生長。</li>
+  <li><strong>生態域正確</strong>——部分作物有地區限制（見下方圖鑑表），種錯地方會直接顯示無法種植或不生長。</li>
+</ul>
+<p>生長時間大約是 <strong>1～2 個遊戲日（現實約 1 小時上下）</strong>，各作物略有差異。睡覺跳過夜晚也會推進生長時間，所以「種完睡一覺」是老農的日常節奏。</p>
+<div class="card warn">
+  <b class="tag">注意</b>
+  未成熟的作物很脆弱：被怪物踩踏攻擊、被你自己揮武器誤砍都會直接消失。田一定要圍在牆內，襲擊事件（「大地在震動」的食人妖等）來的時候尤其危險。
+</div>
+
+<h2 id="crops">二、全作物圖鑑<span class="zh-en">每種作物在哪拿、種哪裡、拿來做什麼</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>作物</th><th>種子來源</th><th>可種生態域</th><th>主要用途</th></tr>
+  <tr><td>胡蘿蔔</td><td>黑森林地上的野生「胡蘿蔔種子花」（白色小花）</td><td>草原、黑森林、沼澤等一般地形</td><td>前期料理主力（燉胡蘿蔔湯等）、<a href="valheim-taming.html">餵野豬</a></td></tr>
+  <tr><td>蕪菁</td><td>沼澤裡的黃色「蕪菁花」</td><td>草原、黑森林、沼澤等一般地形</td><td>蕪菁燉肉等沼澤期料理、餵野豬</td></tr>
+  <tr><td>洋蔥</td><td>山區銀白寶箱、小屋寶箱開出「洋蔥種子」</td><td>草原、黑森林、沼澤等一般地形</td><td>洋蔥湯等山區期料理、餵野豬</td></tr>
+  <tr><td>大麥</td><td>平原弗爾寧（Fuling）營地搶收</td><td><strong>只能種在平原</strong></td><td>磨成大麥粉做高級料理（麵包、洛克斯肉派）、餵洛克斯</td></tr>
+  <tr><td>亞麻</td><td>平原弗爾寧營地搶收</td><td><strong>只能種在平原</strong></td><td>紡成亞麻線，黑金屬武器與布甲必備、餵洛克斯</td></tr>
+  <tr><td>巨人菇（Jotun Puffs）</td><td>迷霧之地野外採集</td><td><strong>只能種在迷霧之地</strong></td><td>迷霧之地料理（菇類拼盤等）</td></tr>
+  <tr><td>魔法菇（Magecap）</td><td>迷霧之地野外採集</td><td><strong>只能種在迷霧之地</strong></td><td>法師流「藍色食物」（補充Eitr）料理核心</td></tr>
+  <tr><td>藤莓（Vineberry）</td><td>灰燼之地取得藤蔓幼苗，沿牆面攀藤種植</td><td>灰燼之地（特殊攀藤機制）</td><td>灰燼之地料理與蜜酒材料</td></tr>
+</table>
+</div>
+<div class="card">
+  <b class="tag">種子循環：怎麼讓 1 顆種子變一片田</b>
+  胡蘿蔔、蕪菁、洋蔥收成後，把<strong>收成的作物本身再種回去</strong>，會長成「開花植株」，採收得到 3 顆種子——前幾輪先全部拿去繁殖種子，田很快就從 3 株變 50 株。大麥和亞麻更簡單：收成物就是種子本身，每株收 2 份，種 1 收 2 越種越多。
+</div>
+<div class="card danger">
+  <b class="tag">不能種的東西</b>
+  <strong>漿果類（覆盆子、藍莓、雲莓）、蘑菇（紅菇黃菇）、蒲公英、薊</strong>全都無法人工種植，只能野外採集，採完會原地重生，記好幾個採集點定期跑。雲莓是<a href="valheim-taming.html">馴洛克斯</a>的主食，平原的雲莓叢位置值得標記。
+</div>
+
+<h2 id="tree">三、種樹造林<span class="zh-en">木頭也能自給自足</span></h2>
+<p>耕地棒不只能種菜，也能種樹。砍樹時有機率掉落種子，用耕地棒種回去（種樹不需要先耕地，一般草地即可），就能在基地旁邊建自己的林場：</p>
+<div class="tablebox">
+<table>
+  <tr><th>樹種</th><th>種子</th><th>產出木材</th></tr>
+  <tr><td>山毛櫸</td><td>山毛櫸種子（砍草原山毛櫸掉落）</td><td>木頭</td></tr>
+  <tr><td>樅樹（杉樹）</td><td>樅樹球果（黑森林樅樹掉落）</td><td>木頭</td></tr>
+  <tr><td>松樹</td><td>松果（黑森林松樹掉落）</td><td>木頭＋<strong>核心木</strong></td></tr>
+  <tr><td>樺樹</td><td>樺樹種子（砍草原/平原樺樹掉落）</td><td>木頭＋<strong>質木（Fine wood）</strong></td></tr>
+  <tr><td>橡樹</td><td>橡實（砍草原橡樹掉落）</td><td>木頭＋大量質木</td></tr>
+</table>
+</div>
+<ul>
+  <li>樹苗長成大樹需要不少時間（比作物久得多），建議一次種一整排輪伐。</li>
+  <li>樹和樹之間要留距離，太密的樹苗會停止生長。</li>
+  <li><strong>小心倒木傷害</strong>：自己種的樹倒下來一樣會砸死人，砍伐時站好位置。</li>
+  <li>迷霧之地的世界樹嫩枝（Yggdrasil shoot）等特殊植物無法種植。</li>
+</ul>
+
+<h2 id="bee">四、養蜂<span class="zh-en">蜂蜜：蜜酒的根本</span></h2>
+<ol>
+  <li>探索草原的<strong>廢棄小屋</strong>，屋簷下常掛著野生蜂巢。<strong>用弓箭或攻擊打掉它</strong>，有機率掉落「<strong>蜂后（Queen bee）</strong>」（小心野蜂會螫人，拉遠用箭射最安全）。</li>
+  <li>用<strong>木頭×10＋蜂后×1</strong>在工作台範圍內製作「蜂窩（Beehive）」，放在<strong>露天、周圍有空間</strong>的地方。</li>
+  <li>準星指向蜂窩會顯示蜜蜂狀態：「<strong>蜜蜂很開心</strong>」代表位置正確會穩定產蜜；顯示不開心就是被建築擋住天空或空間太擠，挪個位置。</li>
+  <li>蜂窩會隨時間累積蜂蜜，<strong>最多存 4 罐</strong>，滿了就停產——記得定期按 <kbd>E</kbd> 收。</li>
+</ol>
+<div class="card good">
+  <b class="tag">為什麼蜂蜜重要</b>
+  蜂蜜本身是不錯的前期食物，更是<strong>所有蜜酒基底的必要材料</strong>（治療、抗毒、抗凍、抗火酒都要它）。中後期釀酒量大，建議一次養 6～10 個蜂窩排成蜂場。蜂后打一次不夠就多找幾間廢屋，蜂窩本身拆掉也會返還蜂后。
+</div>
+
+<h2 id="farm">五、高效農場配置<span class="zh-en">把基地變成自動化糧倉</span></h2>
+<ul>
+  <li><strong>選址</strong>：田放在基地圍牆內、出生床附近，起床即農作。大麥亞麻田必須設在平原，可考慮在平原設「農業分基地」，配一個傳送門往返（作物可以過傳送門，金屬不行）。</li>
+  <li><strong>圍牆</strong>：外圈土牆（鋤頭抬高地形）或石牆＋尖樁，防襲擊事件毀田。土牆是免費又打不壞的最佳解。</li>
+  <li><strong>排列</strong>：條播最好管理——一排一種作物，行距留走道方便採收；種的時候人往後退著種，不會踩到剛種的苗。</li>
+  <li><strong>比例</strong>：料理用、餵動物用、留種用大約抓 2:1:1，前期先全部留種衝規模。</li>
+  <li><strong>一條龍</strong>：田（本頁）→ 廚房（<a href="val_food.html">食物圖鑑</a>）→ 牧場（<a href="valheim-taming.html">馴養攻略</a>）擺在一起：胡蘿蔔蕪菁洋蔥直接丟豬圈、種子餵雞、大麥亞麻雲莓餵洛克斯，動線最短。</li>
+  <li><strong>風車與紡車</strong>：大麥要用平原解鎖的「風車」磨成大麥粉、亞麻要用「紡車」紡成亞麻線（打完山區 BOSS 取得工匠桌後解鎖），記得在主基地預留位置。</li>
+</ul>
+
+<h2 id="faq">六、常見問題（QA）</h2>
+<h3>為什麼種子種不下去？</h3>
+<p>依序檢查：① 地面沒有先用耕地棒耕過（種樹除外） ② 不在工作台有效範圍內 ③ 生態域不對（大麥亞麻只認平原、菇類只認迷霧之地） ④ 地形太陡，先用鋤頭整平。</p>
+<h3>作物種了很久都不長大？</h3>
+<p>九成是<strong>間距太密</strong>或<strong>上方有遮蔽</strong>。準星指向作物看提示：「需要更多空間」就拔掉重種疏一點；在屋頂下的直接搬家。</p>
+<h3>作物成熟後會壞掉嗎？</h3>
+<p>不會。成熟的作物會永遠站在田裡等你收，可以當作免費倉庫，需要多少收多少。</p>
+<h3>大麥／亞麻可以帶回草原基地種嗎？</h3>
+<p><strong>不行</strong>，這兩種只在平原生長。標準做法是在平原清出一塊安全區設農場，用傳送門通勤（作物與粉類都可過傳送門）。</p>
+<h3>動物會吃掉我田裡的作物嗎？</h3>
+<p>鹿和野怪不會「吃」作物，但戰鬥波及會毀田；自己養的豬雞也不會主動拔菜，不過建議田和牧場分區，避免餵食用的散落食物跟田混在一起。</p>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Farming" target="_blank" rel="noopener">Valheim Wiki – Farming</a> ·
+    <a href="https://valheim.fandom.com/wiki/Cultivator" target="_blank" rel="noopener">Valheim Wiki – Cultivator</a> ·
+    <a href="https://valheim.fandom.com/zh-tw/wiki/" target="_blank" rel="noopener">Valheim Wiki 中文</a> ·
+    <a href="https://www.pcgamesn.com/valheim/farming-guide" target="_blank" rel="noopener">PCGamesN – Valheim farming</a> ·
+    <a href="https://forum.gamer.com.tw/B.php?bsn=38700" target="_blank" rel="noopener">巴哈姆特 – 瓦爾海姆哈啦板</a>
+  </p>
+  <p>相關攻略：<a href="valheim-taming.html">馴養全攻略</a> · <a href="val_food.html">食物圖鑑</a></p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，遊戲更新後細節（配方數值等）可能微調，以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

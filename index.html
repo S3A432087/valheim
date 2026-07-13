@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>瓦爾海姆攻略站</title>
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e; --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45; --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45; --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e; --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.7; margin:0;}
+.wrap{max-width:960px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:64px 0 36px; border-bottom:3px double var(--accent); text-align:center;}
+.hero .rune{color:var(--accent); letter-spacing:.5em; font-size:13px; font-weight:700;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(34px,6vw,52px); margin:10px 0 12px; line-height:1.2; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0 auto; max-width:34em;}
+.ver{display:inline-block; margin-top:16px; background:var(--tag-bg); border:1px solid var(--line); border-radius:3px; padding:2px 14px; font-size:13px; color:var(--muted);}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:22px; margin:44px 0 4px; color:var(--ink);}
+h2 + p.groupdesc{color:var(--muted); font-size:14px; margin:0 0 16px;}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px;}
+a.card{display:block; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:18px 20px; text-decoration:none; color:var(--ink); transition:border-color .15s, transform .15s;}
+a.card:hover, a.card:focus{border-color:var(--accent); transform:translateY(-2px); outline:none;}
+a.card .glyph{font-size:26px; line-height:1;}
+a.card b{display:block; font-size:17px; margin:8px 0 4px; font-family:"Noto Serif TC","PMingLiU",Georgia,serif;}
+a.card span{color:var(--muted); font-size:13.5px; display:block;}
+a.card .go{color:var(--accent); font-weight:700; font-size:13px; margin-top:10px;}
+@media (prefers-reduced-motion: reduce){ a.card{transition:none} a.card:hover{transform:none} }
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted); text-align:center;}
+footer a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">ᚹ ᚨ ᛚ ᚺ ᛖ ᛁ ᛗ</div>
+  <h1>瓦爾海姆攻略站</h1>
+  <p class="sub">Valheim 英靈神殿中文攻略合集——從第一天砍樹到灰燼之地騎蜥蜴，進度、食物、農牧、建築一站看完。</p>
+  <span class="ver">資料版本：Ashlands ＋ Bog Witch 更新（1.0 與極北之地預定 2026/9/9 推出）</span>
+</header>
+
+<h2>主線進度</h2>
+<p class="groupdesc">卡關看這排：現在該打誰、該挖什麼、該拿什麼武器。</p>
+<div class="grid">
+  <a class="card" href="boss-progression.html">
+    <div class="glyph">⚔️</div><b>BOSS 攻略＋進度路線圖</b>
+    <span>七大 BOSS 召喚、打法、獎勵能力，每個生態域的進場準備清單。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="mining-metals.html">
+    <div class="glyph">⛏️</div><b>採礦與金屬進程</b>
+    <span>銅→青銅→鐵→銀→黑金屬→火鐵，在哪挖、怎麼運回家。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="weapons.html">
+    <div class="glyph">🛡️</div><b>武器裝備推薦</b>
+    <span>各時期武器路線與推薦、格擋招架機制、魔法系統簡介。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="ashlands.html">
+    <div class="glyph">🌋</div><b>灰燼之地生存指南</b>
+    <span>登陸準備、焦炭軍團、要塞攻略與火鐵採集。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+</div>
+
+<h2>生活與後勤</h2>
+<p class="groupdesc">維京人的日常：吃飽、種田、養寵物、蓋房子。</p>
+<div class="grid">
+  <a class="card" href="val_food.html">
+    <div class="glyph">🍖</div><b>食物圖鑑</b>
+    <span>全 64 種食物與料理數值，可搜尋篩選，各時期最強組合。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="valheim-taming.html">
+    <div class="glyph">🐗</div><b>馴養全攻略</b>
+    <span>野豬、狼、洛克斯、雞、灰燼蜥五種生物馴化、繁殖與騎乘。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="farming.html">
+    <div class="glyph">🌾</div><b>農耕種植全攻略</b>
+    <span>全作物種植條件與限制、種樹造林、養蜂與農場配置。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="meads.html">
+    <div class="glyph">🍯</div><b>蜜酒藥水全攻略</b>
+    <span>發酵桶系統、全配方，以及各關卡必喝的抗性酒。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="building.html">
+    <div class="glyph">🏠</div><b>建築系統攻略</b>
+    <span>支撐力機制、舒適度加成、防禦工事與工作站升級。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+  <a class="card" href="fishing.html">
+    <div class="glyph">🎣</div><b>釣魚攻略</b>
+    <span>釣竿魚餌購買、各生態域魚種對照、釣魚技能與料理。</span>
+    <div class="go">閱讀攻略 →</div>
+  </a>
+</div>
+
+<footer>
+  <p>非官方粉絲攻略站 · 遊戲版權屬 Iron Gate Studio / Coffee Stain Publishing 所有</p>
+  <p><a href="https://github.com/S3A432087/valheim" target="_blank" rel="noopener">GitHub 原始碼</a> · 內容基於灰燼之地（Ashlands）版本整理，以遊戲內為準</p>
+</footer>
+</div>
+</body>
+</html>

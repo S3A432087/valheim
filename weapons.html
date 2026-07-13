@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆武器裝備推薦</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>瓦爾海姆武器裝備推薦</h1>
+  <p class="sub">各時期武器路線、格擋與招架機制、迷霧之地魔法系統入門，以及個人推薦向的武器 Tier。搭配 <a href="index.html">攻略站</a> 其他篇服用。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#types">武器類型</a>
+  <a href="#route">各時期路線</a>
+  <a href="#block">格擋與招架</a>
+  <a href="#magic">魔法系統</a>
+  <a href="#tier">Tier 推薦</a>
+</nav>
+
+<h2 id="types">一、武器類型與技能<span class="zh-en">用什麼就練什麼</span></h2>
+<p>每種武器類型有獨立技能等級，用越多傷害越高、體力消耗越省，所以<strong>建議早點決定主力類型並一路練下去</strong>。傷害屬性也很重要——不同敵人有不同弱點：</p>
+<div class="tablebox">
+<table>
+  <tr><th>類型</th><th>特色</th><th>特別剋制</th></tr>
+  <tr><td>棍棒（鈍器）</td><td>攻速中等、可配盾</td><td><strong>骷髏、石頭人</strong>（沼澤、山區超好用）</td></tr>
+  <tr><td>劍</td><td>攻速快、揮擊範圍好、可配盾</td><td>泛用，幾乎不吃虧</td></tr>
+  <tr><td>斧</td><td>兼砍樹，傷害高但慢</td><td>植物系（憎惡、樹人）</td></tr>
+  <tr><td>矛</td><td>可投擲，攻擊範圍窄</td><td>泛用；打不到低矮目標是罩門</td></tr>
+  <tr><td>刀</td><td>攻速最快，<strong>背刺倍率超高</strong></td><td>潛行流首選</td></tr>
+  <tr><td>拳套</td><td>攻速極快、需近身</td><td>特化玩法</td></tr>
+  <tr><td>長柄武器（Atgeir）</td><td>範圍橫掃、特殊攻擊擊暈一圈</td><td>被包圍時的清群神器</td></tr>
+  <tr><td>弓 / 弩</td><td>遠程主力；弩傷害高但裝填慢</td><td>風箏流、拉怪、打飛行目標</td></tr>
+  <tr><td>法杖</td><td>迷霧之地解鎖，消耗 Eitr（魔力）</td><td>範圍輸出與召喚，見下方魔法章節</td></tr>
+</table>
+</div>
+
+<h2 id="route">二、各時期推薦路線<span class="zh-en">從木棒到火鐵</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>時期</th><th>推薦主武器</th><th>盾</th><th>備註</th></tr>
+  <tr><td>草原</td><td>木棒 → 燧石斧、燧石矛</td><td>木盾</td><td>先做出粗製弓打鹿</td></tr>
+  <tr><td>黑森林</td><td>青銅劍或青銅錘；精細木弓</td><td>青銅圓盾</td><td>打山妖用弓風箏，別近身硬拚</td></tr>
+  <tr><td>沼澤</td><td><strong>鐵錘（鈍器）</strong>；獵人弓</td><td>鐵圓盾</td><td>沼澤一堆骷髏和不死系，鈍器是版本答案</td></tr>
+  <tr><td>山區</td><td>銀劍或<strong>霜霆錘 Frostner</strong>；德魯格之牙弓</td><td>銀盾/鐵塔盾</td><td>銀武器對不死與靈體有精神傷害加成</td></tr>
+  <tr><td>平原</td><td>黑金屬劍/斧/刀；黑金屬長柄</td><td>黑金屬圓盾/塔盾</td><td>配針箭，弓傷害大跳級</td></tr>
+  <tr><td>迷霧之地</td><td><strong>迷霧行者 Mistwalker（劍）</strong>、螯鉗錘；或轉法師</td><td>碳蛛絲圓盾</td><td>魔法系統解鎖，見下章</td></tr>
+  <tr><td>灰燼之地</td><td>火鐵系列武器（劍/斧/錘/長柄都有）、新弩</td><td>火鐵盾</td><td>敵人多抗火，物理與精神屬性吃香</td></tr>
+</table>
+</div>
+<div class="card warn">
+  <b class="tag">通用原則</b>
+  <ul>
+    <li>武器「升級」比「換新」優先——工作站等級夠就先把手上武器升到滿，性價比通常高於打造下一階。</li>
+    <li>每個生態域先觀察敵人弱點再選武器，弱點屬性差距非常大（例如用劍砍骷髏就是折磨）。</li>
+    <li>金屬都要下礦場，進度規劃見礦業篇（<a href="mining-metals.html">採礦與金屬進程</a>）。</li>
+  </ul>
+</div>
+
+<h2 id="block">三、格擋與招架<span class="zh-en">學會招架，難度砍半</span></h2>
+<ul>
+  <li><strong>格擋</strong>：舉盾（<kbd>右鍵</kbd>）擋下攻擊，消耗體力，超過格擋值會被破防硬直。</li>
+  <li><strong>招架（Parry）</strong>：在敵人攻擊<strong>命中前一瞬間</strong>才按下格擋——成功時「鏘」一聲，敵人被擊暈並冒星星，此時攻擊有<strong>大幅傷害加成</strong>。這是 Valheim 近戰的核心技術。</li>
+  <li><strong>圓盾（Buckler/Round shield）</strong>格擋值較低但招架倍率高——技術流用；<strong>塔盾</strong>格擋值最高但<strong>不能招架</strong>——穩健流用。</li>
+  <li>雙手武器（大錘、長柄、雙手劍）用武器本身格擋，不能配盾。</li>
+</ul>
+
+<h2 id="magic">四、迷霧之地魔法系統<span class="zh-en">Eitr 與法杖</span></h2>
+<ul>
+  <li>吃下含 <strong>Eitr（精髓）</strong>的食物（迷霧之地食材料理，見<a href="val_food.html">食物圖鑑</a>）後，會多出一條<strong>紫色魔力條</strong>，法杖全靠它施放。</li>
+  <li>法杖種類：<strong>火焰法杖</strong>（範圍爆炸主輸出）、<strong>冰霜法杖</strong>（連射彈幕）、<strong>防護法杖</strong>（給自己和隊友套護盾泡泡）、<strong>骷髏法杖</strong>（召喚骷髏兵幫打）。灰燼之地再追加更強的法杖。</li>
+  <li>法師玩法要犧牲食物欄位換 Eitr，血量偏低，適合組隊時擔任後排；單人建議「半法師」：帶防護法杖套盾＋近戰主武器。</li>
+</ul>
+
+<h2 id="tier">五、個人推薦 Tier<span class="zh-en">主觀評價，僅供參考</span></h2>
+<div class="card good">
+  <b class="tag">T0 — 版本經典，值得特地做</b>
+  <ul>
+    <li><strong>霜霆錘 Frostner</strong>（山區）：鈍器＋冰霜＋精神三重屬性，從沼澤用到迷霧之地都好用，全遊戲泛用性之王。</li>
+    <li><strong>迷霧行者 Mistwalker</strong>（迷霧之地）：高傷冰霜劍，自帶照明光環。</li>
+    <li><strong>黑金屬長柄 Atgeir</strong>（平原）：特殊攻擊 360° 擊暈，被圍毆時的保命鍵。</li>
+  </ul>
+</div>
+<div class="card">
+  <b class="tag">T1 — 各時期可靠主力</b>
+  鐵錘（沼澤）、德魯格之牙弓（山區）、黑金屬刀（潛行背刺流）、防護法杖（人人該帶）、火鐵大劍（灰燼之地）。
+</div>
+<div class="card warn">
+  <b class="tag">避雷提醒</b>
+  矛打不到地上的小怪（如種子彈）、塔盾玩家永遠學不會招架、弩在近戰貼臉時來不及裝填——選武器前想清楚自己的戰鬥習慣。此 Tier 為個人推薦向，平衡性會隨版本更新變動。
+</div>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Weapons" target="_blank" rel="noopener">Valheim Wiki – Weapons</a> ·
+    <a href="https://valheim.fandom.com/wiki/Shields" target="_blank" rel="noopener">Valheim Wiki – Shields</a> ·
+    <a href="https://valheim.fandom.com/wiki/Magic" target="_blank" rel="noopener">Valheim Wiki – Magic</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，數值與平衡以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

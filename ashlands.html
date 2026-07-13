@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆灰燼之地生存指南</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>灰燼之地生存指南</h1>
+  <p class="sub">全遊戲最兇的生態域：沸騰的海、會反擊的登陸戰、焦炭軍團與熔岩地形。這篇教你從備航、登陸、建立灘頭堡到攻打要塞的完整流程。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#prep">行前準備</a>
+  <a href="#landing">航行與登陸</a>
+  <a href="#enemies">敵人圖鑑</a>
+  <a href="#fortress">要塞攻略</a>
+  <a href="#flametal">火鐵採集</a>
+  <a href="#fader">費德前準備</a>
+</nav>
+
+<h2 id="prep">一、行前準備<span class="zh-en">沒抗火就是去送</span></h2>
+<div class="tablebox">
+<table>
+  <tr><td>必備</td><td><strong>抗火蜜酒（Fire resistance）</strong>大量——灰燼之地全程處於高溫，火傷害無所不在</td></tr>
+  <tr><td>裝備</td><td>迷霧之地畢業裝（碳蛛絲甲或鑲鐵鱗甲）、武器升滿；推薦帶防護法杖</td></tr>
+  <tr><td>食物</td><td>迷霧之地頂級料理吃好吃滿（見<a href="val_food.html">食物圖鑑</a>）</td></tr>
+  <tr><td>船</td><td><strong>戰船德拉卡（Drakkar）</strong>——普通木船在灰燼之地周圍的沸騰海域會持續受損，長船撐不住</td></tr>
+  <tr><td>其他</td><td>傳送門材料、工作台、石鎬、備用盔甲；死過一次要能快速回收</td></tr>
+</table>
+</div>
+<div class="card danger">
+  <b class="tag">先說結論</b>
+  灰燼之地和之前所有生態域的差別是：<strong>它會主動打你</strong>。海裡有骨顎海怪（Bonemaw）撞船、岸上敵人成群結隊、天上禿鷹俯衝、地上熔岩流。單人玩家建議把「活著建好第一個傳送門」當成登陸日唯一目標。
+</div>
+
+<h2 id="landing">二、航行與登陸<span class="zh-en">搶灘教學</span></h2>
+<ol>
+  <li>灰燼之地在世界地圖<strong>最南端</strong>。接近時海面會變灰、冒煙，開始對船造成損傷——這是正常現象，Drakkar 扛得住，直線衝就對了。</li>
+  <li>航行中注意<strong>骨顎海怪</strong>，牠會從水下衝出咬船。看到大片陰影靠近就轉向閃避，別停船跟牠打。</li>
+  <li>登陸點選<strong>敵人少的岩岸或小半島</strong>，先在船上用望遠視角觀察灘頭。</li>
+  <li>搶灘後第一件事：<strong>立刻放工作台＋傳送門</strong>接回主基地，然後用石頭速建一個小型庇護所（木建築在這裡會被火點燃，<strong>一律用石造</strong>）。</li>
+  <li>灘頭堡穩了之後，再以傳送門為中心逐步向內陸探索。</li>
+</ol>
+
+<h2 id="enemies">三、主要敵人圖鑑<span class="zh-en">認識再開打</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>敵人</th><th>特徵</th><th>對策</th></tr>
+  <tr><td>焦炭軍團（Charred）</td><td>骷髏狀軍團，有戰士、弓手、法師多兵種，成群行動</td><td>鈍器與精神屬性剋制；先射法師和弓手</td></tr>
+  <tr><td>禿鷹（Volture）</td><td>飛行俯衝騷擾，常在你打別的怪時偷襲</td><td>聽到叫聲先舉盾，落地瞬間反擊；肉可食用</td></tr>
+  <tr><td>灰燼蜥（Asksvin）</td><td>高速衝撞的大型蜥蜴</td><td>側跳閃衝鋒再輸出；<strong>可以馴養成最強坐騎</strong>（見<a href="valheim-taming.html#asksvin">馴養攻略</a>）</td></tr>
+  <tr><td>熔岩史萊姆（Lava blob)</td><td>從熔岩裡冒出，爆炸攻擊</td><td>遠程點掉，別近身</td></tr>
+  <tr><td>摩根（Morgen）</td><td>夜間出沒的大型怪，白天躲在巢裡</td><td>血厚傷害高，初期繞開，裝備成型再獵</td></tr>
+  <tr><td>墮落女武神（Fallen Valkyrie）</td><td>飛行菁英怪，火焰攻擊</td><td>抗火酒保持常駐，遠程打翅膀迫降</td></tr>
+</table>
+</div>
+
+<h2 id="fortress">四、要塞攻略<span class="zh-en">Charred Fortress</span></h2>
+<p>灰燼之地各處聳立著焦炭軍團的<strong>石造要塞</strong>，裡面有高價值戰利品和召喚 BOSS 需要的關鍵道具。城牆非常高且無法直接破壞，攻城思路有三種：</p>
+<ul>
+  <li><strong>攻城器（正攻法）</strong>：在要塞外建攻城武器轟開城門，正面推進。動靜大，敵人會傾巢而出，適合多人。</li>
+  <li><strong>灰燼蜥跳牆（機動流）</strong>：騎馴養的灰燼蜥助跑跳躍，部分地形可以直接越牆，快進快出。</li>
+  <li><strong>土木工程（老工程師流）</strong>：用石鎬與建材在牆邊搭階梯或墊高地形翻進去，Valheim 傳統藝能。</li>
+</ul>
+<div class="card warn">
+  <b class="tag">注意</b>
+  要塞內部敵人密度極高，進去前先清光外圍巡邏，並在牆外安全處放好備用傳送門。目標優先搶寶箱和關鍵道具，不用執著清光全場。
+</div>
+
+<h2 id="flametal">五、火鐵採集<span class="zh-en">Flametal：會沉的礦</span></h2>
+<ul>
+  <li>本生態域的金屬是<strong>火鐵（Flametal）</strong>，礦體是<strong>矗立在熔岩湖中的黑色尖塔</strong>。</li>
+  <li>開採機制特殊：開挖後整座尖塔會<strong>緩緩下沉進熔岩</strong>，等於限時採礦——手腳要快，別戀戰。</li>
+  <li>接近方式：騎灰燼蜥（可短暫跑過熔岩）、或用石造平台一路搭過去。身上記得抗火酒。</li>
+  <li>火鐵和其他金屬一樣<strong>不能過傳送門</strong>，用灰燼蜥馱運或船運回基地。冶煉與完整金屬進程見<a href="mining-metals.html">採礦與金屬進程</a>。</li>
+</ul>
+
+<h2 id="fader">六、費德 BOSS 前準備<span class="zh-en">Fader：灰燼之王</span></h2>
+<ul>
+  <li>召喚費德需要的道具要從<strong>要塞</strong>中取得，收集齊後前往祭壇召喚。</li>
+  <li>建議畢業水準：火鐵武器升級、灰燼之地新甲、頂級料理與整排蜜酒（治療＋抗火常駐）。</li>
+  <li>費德是目前正式版最終 BOSS，打法與召喚細節見 <a href="boss-progression.html">BOSS 攻略與進度路線</a>。</li>
+</ul>
+<div class="card good">
+  <b class="tag">給灰燼開拓者的三句話</b>
+  ① 石造建築、抗火蜜酒、傳送門網是活下去的三本柱。② 灰燼蜥是這片土地送你最好的禮物，優先弄一隻。③ 死掉很正常，屍體回收路線先想好再出門。
+</div>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Ashlands" target="_blank" rel="noopener">Valheim Wiki – Ashlands</a> ·
+    <a href="https://valheim.fandom.com/wiki/Flametal" target="_blank" rel="noopener">Valheim Wiki – Flametal</a> ·
+    <a href="https://valheim.fandom.com/wiki/Fader" target="_blank" rel="noopener">Valheim Wiki – Fader</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，細節以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

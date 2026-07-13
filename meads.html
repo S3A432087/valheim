@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆蜜酒藥水全攻略</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+.divider{border:none; border-top:1px solid var(--line); margin:40px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>瓦爾海姆蜜酒藥水全攻略</h1>
+  <p class="sub">從大鍋到發酵桶的釀造流程、全蜜酒配方一覽、各關卡必喝抗性酒對照表，以及戰鬥中的用藥時機。內容涵蓋至灰燼之地（Ashlands）版本。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#brew">釀造系統</a>
+  <a href="#heal">🧪 治療·耐力</a>
+  <a href="#resist">🛡️ 抗性酒</a>
+  <a href="#late">🌫️ 後期蜜酒</a>
+  <a href="#checklist">各關卡必喝</a>
+  <a href="#tips">冷卻與技巧</a>
+</nav>
+
+<h2 id="brew">一、釀造系統<span class="zh-en">大鍋 → 發酵桶 → 六瓶到手</span></h2>
+<p>瓦爾海姆所有蜜酒都走同一條產線，只有三步：</p>
+<ol>
+  <li><strong>大鍋（Cauldron）</strong>：錫×10 製作，架在火堆上。在大鍋介面把材料做成「<strong>蜜酒基底</strong>（Mead base）」。</li>
+  <li><strong>發酵桶（Fermenter）</strong>：上等木×30、青銅×5、樹脂×10 製作。把蜜酒基底放進去發酵——發酵桶<strong>必須放在有遮蔽的室內</strong>（有屋頂），淋雨或露天會顯示「暴露在外」而停止運作。</li>
+  <li>等約 <strong>2 個遊戲日</strong>（現實約 1 小時，睡覺跳過夜晚可加速），一份基底產出 <strong>6 瓶</strong>成品。</li>
+</ol>
+<div class="card">
+  <b class="tag">核心原料：蜂蜜</b>
+  幾乎每種蜜酒基底都要 <strong>10 罐蜂蜜</strong>。在草原用木頭×10＋女王蜂做<strong>養蜂箱</strong>（女王蜂從廢棄屋的野生蜂巢打下來取得），一個蜂箱慢慢產蜜、多蓋幾個才夠釀酒。開始釀酒前建議先有 4～6 個蜂箱。另一個常缺的材料是<strong>薊（Thistle）</strong>——黑森林夜裡會發藍光的植物，看到就採。
+</div>
+
+<h2 id="heal">二、治療與耐力蜜酒<span class="zh-en">保命與續航</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>蜜酒</th><th>基底材料（大鍋）</th><th>效果</th><th>使用時機</th></tr>
+  <tr><td>治療蜜酒·小</td><td>蜂蜜×10、覆盆子×10、藍莓×5、蒲公英×1</td><td>10 秒內回復約 50 HP</td><td>前期沼澤之前的保命藥</td></tr>
+  <tr><td>治療蜜酒·中</td><td>蜂蜜×10、覆盆子×10、血袋×4、蒲公英×1</td><td>10 秒內回復約 75 HP</td><td>沼澤起的標準配備，血袋打水蛭掉</td></tr>
+  <tr><td>耐力蜜酒·小</td><td>蜂蜜×10、覆盆子×10、黃蘑菇×10</td><td>立即回復約 80 耐力</td><td>跑圖、爬山、打 BOSS 沒藍時救急</td></tr>
+  <tr><td>耐力蜜酒·中</td><td>蜂蜜×10、雲莓×10、黃蘑菇×10</td><td>立即回復約 160 耐力</td><td>平原後的升級版，黃蘑菇在地穴裡採</td></tr>
+  <tr><td>美味蜜酒</td><td>蜂蜜×10、覆盆子×10、藍莓×5</td><td>耐力回復速度大增、但生命回復減半，持續約 3 分鐘</td><td>砍樹挖礦蓋房等勞動時喝，戰鬥別喝</td></tr>
+</table>
+</div>
+
+<h2 id="resist">三、抗性蜜酒<span class="zh-en">過關門票，比武器升級更重要</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>蜜酒</th><th>基底材料（大鍋）</th><th>效果</th><th>使用時機</th></tr>
+  <tr><td>抗毒蜜酒</td><td>蜂蜜×10、薊×5、脖頸龍尾×1、煤炭×10</td><td>大幅降低毒傷害，持續約 10 分鐘</td><td><strong>沼澤必備</strong>：水蛭、腐爛遺骸、膿液怪全是毒傷；打骨質（Bonemass）前一定要喝</td></tr>
+  <tr><td>抗凍蜜酒</td><td>蜂蜜×10、薊×5、血袋×2、灰矮人眼×1</td><td>免疫寒冷（Freezing），持續約 10 分鐘</td><td><strong>初上山區必備</strong>；拿到狼甲或狼毛斗篷（自帶抗凍）後就可以不喝了</td></tr>
+  <tr><td>大麥酒·抗火</td><td>大麥×10、雲莓×10</td><td>大幅降低火焰傷害，持續約 10 分鐘</td><td>打<strong>尤格魯斯</strong>（隕石與火焰吐息）與進<strong>灰燼之地</strong>的門票；大麥只能種在平原</td></tr>
+</table>
+</div>
+<div class="card danger">
+  <b class="tag">最常見的死法就是沒喝藥</b>
+  沼澤新手死因第一名是中毒、上山死因第一名是凍死——這兩瓶酒的材料前期就能湊齊，卻常被忽略。進新生態域前先想「這裡的環境傷害是什麼」，帶對抗性酒比多升一級武器有用得多。
+</div>
+
+<h2 id="late">四、後期蜜酒<span class="zh-en">迷霧之地與灰燼之地</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>蜜酒</th><th>主要材料</th><th>效果</th><th>使用時機</th></tr>
+  <tr><td>治療蜜酒·大</td><td>蜂蜜、血袋、皇家水母凍等迷霧之地素材</td><td>10 秒內回復約 125 HP</td><td>迷霧之地起的標準保命藥</td></tr>
+  <tr><td>持續耐力蜜酒</td><td>蜂蜜、雲莓、黃蘑菇（迷霧之地解鎖）</td><td>持續約 5 分鐘緩慢回復耐力</td><td>長時間戰鬥與探索，跟瞬回款可並用</td></tr>
+  <tr><td>Eitr 蜜酒（小）</td><td>蜂蜜、樹液（Sap）等</td><td>回復魔力值 Eitr</td><td>迷霧之地法師流（法杖）用</td></tr>
+  <tr><td>灰燼之地系列</td><td>灰燼之地新素材</td><td>更強的治療／耐力／Eitr 回復款式</td><td>灰燼之地版本新增多款上位替代，配方以遊戲內大鍋顯示為準</td></tr>
+</table>
+</div>
+<p class="muted" style="color:var(--muted); font-size:14px;">後期配方在版本更新中調整過多次，實際材料以遊戲內大鍋介面顯示為準，此處列大方向。</p>
+
+<h2 id="checklist">五、各關卡必喝清單<span class="zh-en">出發前照著帶</span></h2>
+<div class="card good">
+  <b class="tag">進場檢查表</b>
+  <ul>
+    <li><strong>黑森林</strong>：不強制，帶幾瓶治療小酒保險。順手採薊、打灰矮人存眼睛，為後面兩瓶抗性酒備料。</li>
+    <li><strong>沼澤</strong>：<strong>抗毒蜜酒（必帶）</strong>＋治療中酒。打骨質前先喝抗毒，開戰中途冷卻好了再補一瓶。</li>
+    <li><strong>山區</strong>：<strong>抗凍蜜酒（必帶，除非已有狼裝）</strong>＋治療中酒。打莫德建議帶耐力酒（閃翅膀俯衝很耗體）。</li>
+    <li><strong>平原</strong>：治療中酒＋耐力中酒。開始種大麥、囤雲莓，為抗火酒備料。</li>
+    <li><strong>打尤格魯斯</strong>：<strong>大麥酒·抗火（必帶）</strong>＋治療＋耐力，隕石雨下抗火就是二條命。</li>
+    <li><strong>迷霧之地</strong>：治療大酒＋持續耐力酒；玩法杖再加 Eitr 蜜酒。</li>
+    <li><strong>灰燼之地</strong>：<strong>抗火（必帶）</strong>＋最高級治療與耐力酒，環境本身會燒人，存量帶平常的兩倍。</li>
+  </ul>
+</div>
+
+<h2 id="tips">六、冷卻機制與使用技巧</h2>
+<ul>
+  <li><strong>藥水有冷卻時間</strong>：喝下後同一種藥約 <strong>2 分鐘</strong>內不能再喝（圖示會轉圈倒數）。所以治療酒不是「快死再喝」——血量掉到六成就先喝第一瓶，讓冷卻提早開始轉。</li>
+  <li>抗性酒持續約 10 分鐘、冷卻遠短於持續時間，<strong>時間快到直接續喝</strong>就能常駐，別讓它斷在 BOSS 戰中間。</li>
+  <li>把藥水放在<strong>快捷列（1～8）</strong>，戰鬥中按數字鍵直接喝，不用開背包。</li>
+  <li>蜜酒不佔食物欄位，和三格食物完全獨立，兩邊都要顧（食物見<a href="val_food.html">食物圖鑑</a>）。</li>
+  <li>發酵桶產線建議常備：治療、耐力各一桶輪流發酵，抗性酒出遠門前兩天先排程釀。</li>
+  <li>蜂蜜與釀酒作物的量產方式見<a href="farming.html">農耕攻略</a>；血袋、脖頸龍尾等素材靠打怪囤。</li>
+</ul>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Meads" target="_blank" rel="noopener">Valheim Wiki – Meads</a> ·
+    <a href="https://valheim.fandom.com/wiki/Fermenter" target="_blank" rel="noopener">Valheim Wiki – Fermenter</a> ·
+    <a href="https://www.pcgamesn.com/valheim/mead-recipes" target="_blank" rel="noopener">PCGamesN – Valheim mead recipes</a> ·
+    <a href="https://forum.gamer.com.tw/B.php?bsn=38700" target="_blank" rel="noopener">巴哈姆特 – 瓦爾海姆哈啦板</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，配方數值可能隨更新微調，以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

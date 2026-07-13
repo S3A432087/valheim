@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆採礦與金屬進程攻略</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+.divider{border:none; border-top:1px solid var(--line); margin:40px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>採礦與金屬進程攻略</h1>
+  <p class="sub">從銅錫到火鐵的完整金屬路線：每種金屬在哪裡挖、需要什麼鎬和熔煉設備、高效率挖法，以及「金屬不能過傳送門」的運輸對策。內容涵蓋至灰燼之地（Ashlands）版本。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#overview">進程總表</a>
+  <a href="#bronze">🟤 銅錫青銅</a>
+  <a href="#iron">⚫ 鐵</a>
+  <a href="#silver">⚪ 銀</a>
+  <a href="#blackmetal">⬛ 黑金屬</a>
+  <a href="#flametal">🔥 火鐵</a>
+  <a href="#transport">🚢 運輸</a>
+  <a href="#smelting">⚒ 熔煉設備</a>
+</nav>
+
+<h2 id="overview">一、金屬進程總表<span class="zh-en">整個遊戲就是一條挖礦升級鏈</span></h2>
+<p>瓦爾海姆的裝備進度幾乎等於金屬進度：<strong>銅＋錫→青銅→鐵→銀→黑金屬→火鐵</strong>。每一階的金屬解鎖下一階的工具，而下一階的工具才挖得動再下一階的礦——所以順序不能跳。</p>
+<div class="tablebox">
+<table>
+  <tr><th>金屬</th><th>生態域</th><th>取得方式</th><th>需要的鎬</th><th>熔煉設備</th><th>階段（打完哪隻 BOSS）</th></tr>
+  <tr><td>銅 Copper</td><td>黑森林</td><td>大型銅礦脈</td><td>鹿角鎬</td><td>熔爐</td><td>艾克瑟後</td></tr>
+  <tr><td>錫 Tin</td><td>黑森林（水邊）</td><td>小型錫礦石</td><td>鹿角鎬</td><td>熔爐</td><td>艾克瑟後</td></tr>
+  <tr><td>青銅 Bronze</td><td>—</td><td>鍛造台合成：銅×2＋錫×1</td><td>—</td><td>—</td><td>同上</td></tr>
+  <tr><td>鐵 Iron</td><td>沼澤</td><td>沉沒墓穴內的淤泥堆</td><td>鹿角鎬即可（推薦青銅鎬）</td><td>熔爐</td><td>長者後（要鑰匙）</td></tr>
+  <tr><td>銀 Silver</td><td>山區</td><td>地下銀礦脈（叉骨探測）</td><td>必須鐵鎬</td><td>熔爐</td><td>骨質後（要叉骨）</td></tr>
+  <tr><td>黑金屬 Black metal</td><td>平原</td><td>不用挖！弗爾寧怪掉落碎片</td><td>—</td><td>高爐</td><td>莫德後（要工匠桌）</td></tr>
+  <tr><td>火鐵 Flametal</td><td>灰燼之地</td><td>熔岩中的火鐵柱</td><td>黑金屬鎬</td><td>高爐</td><td>皇后後</td></tr>
+</table>
+</div>
+<div class="card">
+  <b class="tag">迷霧之地為什麼不在表上？</b>
+  迷霧之地<strong>沒有新金屬</strong>——該階段的核心資源是黑大理石與精煉艾特爾（魔力），裝備反而大量吃「鐵」。所以在沼澤階段多囤鐵絕對不虧，很多老手到迷霧之地還會回頭刷沼澤地穴。
+</div>
+
+<h2 id="bronze">二、銅、錫與青銅<span class="zh-en">黑森林的血汗開端</span></h2>
+<span class="biome">生態域：黑森林 Black Forest　|　前置：擊敗艾克瑟，取得硬鹿角做鹿角鎬</span>
+<h3>銅礦：你看到的只是冰山一角</h3>
+<ul>
+  <li>銅礦脈是黑森林地上<strong>帶綠色紋路的大石丘</strong>，準星指上去會顯示「銅礦」。</li>
+  <li>重點：<strong>地表下藏著整顆礦體</strong>，實際大小比露出來的部分大好幾倍。沿著礦體往下挖、把周圍的土掏空，一整顆挖完常常有上百顆銅礦石。</li>
+  <li><strong>塌方挖法（效率流）</strong>：礦體和石頭一樣有「支撐」判定——把礦體<strong>底部和四周掏空</strong>，懸空的整塊會自動碎裂掉落，比一格一格敲快得多。做法：沿礦體邊緣挖一圈壕溝、再從側面往中心底下挖。</li>
+  <li>挖礦時注意周圍的灰矮人巢穴，先清巢再開工；夜晚黑森林很危險，可在礦旁搭個小屋。</li>
+</ul>
+<h3>錫礦：沿著水邊走就有</h3>
+<ul>
+  <li>錫是黑森林<strong>河邊、湖邊、海岸線上的小顆亮面石頭</strong>，一顆敲幾下就碎，掉 3～4 個錫礦石。</li>
+  <li>划著小船或沿岸邊走一圈，效率最好。錫的需求量比想像中大（青銅、發酵桶、鍋子都要），看到就順手敲。</li>
+</ul>
+<h3>青銅：合成而非挖礦</h3>
+<ul>
+  <li>在<strong>鍛造台</strong>合成：<strong>銅×2＋錫×1＝青銅×1</strong>（也有一次合成 5 個的批量選項）。</li>
+  <li>青銅時期要做的東西非常多：青銅鎬、青銅斧、鋤頭、耕地棒、釘子（造船）、青銅裝……銅的消耗量是前期最大瓶頸，建議至少挖完兩整顆銅礦脈再離開黑森林。</li>
+</ul>
+<div class="card warn">
+  <b class="tag">新手常犯</b>
+  只敲礦脈露出地表的部分就走人，錯過地下八成的礦量；以及忘了「礦石和金屬錠都不能過傳送門」，挖完直接把礦丟進傳送門旁的箱子——請看下方<a href="#transport">運輸章節</a>先規劃好路線再開挖。
+</div>
+
+<h2 id="iron">三、鐵<span class="zh-en">全遊戲用量最大的金屬</span></h2>
+<span class="biome">生態域：沼澤 Swamp　|　前置：擊敗長者，取得沼澤鑰匙</span>
+<h3>主要來源：沉沒墓穴（Sunken Crypt）</h3>
+<ol>
+  <li>擊敗黑森林 BOSS <strong>長者（The Elder）</strong>，拿到<strong>沼澤鑰匙</strong>（放身上即可，全隊只要一把）。</li>
+  <li>到沼澤找<strong>綠色火炬裝飾的石造入口</strong>（半沉在水裡的小型建築），用鑰匙開門。</li>
+  <li>墓穴內通道被<strong>淤泥堆（Muddy scrap pile）</strong>堵住，用鎬挖開——淤泥堆本身就會掉<strong>廢鐵（Scrap iron）</strong>，這就是鐵的主要來源。鹿角鎬就挖得動，青銅鎬更快。</li>
+  <li>墓穴裡有腐爛殘骸、幽魂等敵人，注意毒抗（強烈建議帶抗毒蜜酒）。</li>
+  <li>一座墓穴通常能挖出數十個廢鐵，廢鐵丟熔爐煉成鐵錠。</li>
+</ol>
+<h3>其他鐵來源</h3>
+<ul>
+  <li>沼澤<strong>地表也有淤泥堆</strong>散落（廢墟塔樓附近常見），量少但不用鑰匙。</li>
+  <li>沼澤的寶箱、廢墟建築偶爾能撿到廢鐵。</li>
+  <li>後期到<strong>灰燼之地的廢墟</strong>也能取得鐵（灰石建築中的格柵、殘骸）。</li>
+</ul>
+<div class="card good">
+  <b class="tag">囤鐵建議</b>
+  鐵從沼澤一路用到迷霧之地：鐵裝、鐵鎬、石造建築骨架、大量工作站升級、迷霧之地裝備全都吃鐵。找到「墓穴密集」的好沼澤就標記起來，這張圖會是你反覆回訪的提款機。
+</div>
+
+<h2 id="silver">四、銀<span class="zh-en">看不見的礦，用叉骨聽聲音找</span></h2>
+<span class="biome">生態域：山區 Mountains　|　前置：擊敗骨質取得叉骨、鐵鎬、防寒措施</span>
+<h3>步驟教學</h3>
+<ol>
+  <li>擊敗沼澤 BOSS <strong>骨質（Bonemass）</strong>，取得<strong>叉骨（Wishbone）</strong>並裝備在飾品欄。</li>
+  <li>準備<strong>鐵鎬</strong>（青銅鎬挖不動銀）與防寒（防寒蜜酒或狼斗篷），上山。</li>
+  <li>裝備叉骨在山上走動，靠近地下寶藏時會出現<strong>綠色閃光與嗶嗶聲</strong>，越密集代表越近。在山區，訊號指的多半就是<strong>地下銀礦脈</strong>。</li>
+  <li>在訊號最密的位置往下挖（銀礦通常埋在雪地下數公尺），挖到白色帶光澤的礦體就是銀。</li>
+  <li>和銅一樣，銀礦脈是一大顆，可以用<strong>掏空塌方法</strong>整顆收下。</li>
+</ol>
+<ul>
+  <li>少數銀礦脈會<strong>露出地表</strong>（山壁上白亮的岩石），沒叉骨也可能撞見，看到直接開挖。</li>
+  <li>挖銀時常引來石巨人與霜龍，先清場再專心挖。</li>
+  <li>銀用途：狼甲系列、銀劍（對不死系特效）、德拉古爾之牙弓、狼斗篷等山區畢業裝。</li>
+</ul>
+<div class="card warn">
+  <b class="tag">注意</b>
+  叉骨的訊號也會對埋藏寶箱、鐵礦漂流物等其他地下物件作響——在山區以外的地方響不代表有銀。另外銀礦很重，上山前先想好怎麼運下山（見運輸章節，推薦做一條之字形雪橇道或直接推下山坡再撿）。
+</div>
+
+<h2 id="blackmetal">五、黑金屬<span class="zh-en">用搶的，不用挖的</span></h2>
+<span class="biome">生態域：平原 Plains　|　前置：高爐（需擊敗莫德解鎖工匠桌）</span>
+<ul>
+  <li>黑金屬<strong>不是礦</strong>——平原的<strong>弗爾寧（Fuling）</strong>系怪物擊殺後掉落<strong>黑金屬碎片</strong>，弗爾寧村落是最大產地。</li>
+  <li>碎片必須用<strong>高爐（Blast furnace）</strong>熔煉成黑金屬錠，普通熔爐煉不了；高爐需要<strong>工匠桌</strong>（擊敗山區 BOSS 莫德後解鎖）才能建造。</li>
+  <li>打法建議：拉開距離用弓狙擊村落哨塔上的弗爾寧，或引怪出村逐個擊破；一星、二星弗爾寧掉落加倍。</li>
+  <li>黑金屬用途：黑金屬劍/刀/盾/鎬等平原頂級武具。防具則是走亞麻布（大麥＋亞麻）路線，所以平原時期「打怪收碎片＋種田收亞麻」雙線並行。</li>
+</ul>
+
+<h2 id="flametal">六、火鐵（Flametal）<span class="zh-en">在熔岩裡跟時間賽跑</span></h2>
+<span class="biome">生態域：灰燼之地 Ashlands　|　前置：黑金屬鎬、抗火蜜酒、（強烈推薦）灰燼蜥坐騎</span>
+<h3>開採機制：會下沉的礦柱</h3>
+<ul>
+  <li>火鐵礦是矗立在<strong>熔岩湖中的巨大火鐵柱</strong>，必須用<strong>黑金屬鎬</strong>開採。</li>
+  <li>核心機制：開始敲之後，<strong>整根礦柱會逐漸下沉進熔岩</strong>——這是限時採集，沉下去就沒了，所以要規劃好再動手。</li>
+  <li>基本流程：跳上礦柱頂端站穩 → 全力往下敲 → 礦石會散落在柱頂和周圍 → 邊敲邊撿 → 柱體快沉時跳回岸邊或平台。</li>
+</ul>
+<h3>實用技巧</h3>
+<ul>
+  <li><strong>先搭平台</strong>：用灰石（Grausten）建材從岸邊往礦柱搭一條橋或環繞平台，撿礦和撤退都安全得多。熔岩上只能用特定耐火建材，木頭會燒起來。</li>
+  <li><strong>羽毛斗篷／緩降</strong>：從礦柱跳回來時保命用。</li>
+  <li><strong>騎灰燼蜥</strong>：灰燼蜥能直接跑過熔岩表面，是撿散落礦石和快速撤退的神器，詳見<a href="valheim-taming.html">馴養攻略</a>的灰燼蜥章節。</li>
+  <li>全程保持<strong>抗火蜜酒</strong>效果，並留意灰燼之地的怪物圍攻——建議先在附近清出安全區。</li>
+</ul>
+<div class="card danger">
+  <b class="tag">警告</b>
+  掉進熔岩幾乎必死且裝備很難撿回。開採前先存好逃生路線；別在體力見底時跳柱，也別貪最後幾顆礦。
+</div>
+
+<h2 id="transport">七、金屬運輸攻略<span class="zh-en">挖得多不如運得回</span></h2>
+<p>瓦爾海姆的招牌折磨：<strong>礦石與金屬錠預設不能通過傳送門</strong>。人可以傳、礦不能傳，所以每次採礦都是一次後勤規劃。主流解法：</p>
+<h3>方法一：船運（主流）</h3>
+<ul>
+  <li>造船停在礦區最近的海岸，礦石全部上船，沿海運回基地。<strong>維京長船（Longship）</strong>有大容量貨艙，是鐵器時代後的運礦主力；灰燼之地版本新增的旗艦級大船容量更大。</li>
+  <li>訣竅：出發探礦前先看地圖規劃「<strong>礦區 → 海岸 → 基地</strong>」的航線；基地蓋在海邊、熔爐區蓋在碼頭旁，可以省下大量搬運時間。</li>
+  <li>小心風向與海蛇；滿載沉船是最痛的損失，貴重貨物分兩趟運。</li>
+</ul>
+<h3>方法二：推車（短程）</h3>
+<ul>
+  <li><strong>推車（Cart）</strong>用青銅釘＋木頭製作，容量大，適合「礦區到岸邊」「山腳到基地」這種短途。</li>
+  <li>先用鋤頭把路整平，推車遇到陡坡和石頭很容易翻；下坡時放手讓它自己滑也行，但東西可能撒出來。</li>
+</ul>
+<h3>方法三：騎乘坐騎硬扛（後期）</h3>
+<ul>
+  <li>玩家超重時走路會變超慢，但<strong>騎在洛克斯或灰燼蜥背上不受玩家負重拖累</strong>——把礦全背身上再上坐騎，就是一台活體運礦車。灰燼蜥速度快又能跑熔岩，是灰燼之地運火鐵的標配。</li>
+</ul>
+<h3>方法四：直接關掉限制（休閒玩家）</h3>
+<div class="card good">
+  <b class="tag">世界修改器</b>
+  如果你不想體驗海運人生：開世界前在<strong>世界修改器（World Modifiers）</strong>中把「傳送門」選項改為<strong>可傳送所有物品</strong>，金屬就能直接過門。這是官方內建選項，不是作弊模組，單機或朋友間同意即可，遊戲體驗自己決定。另外灰燼之地版本新增的<strong>石傳送門</strong>（後期科技）本身就允許攜帶金屬通過，打到後期可以正式告別海運。
+</div>
+
+<h2 id="smelting">八、熔煉設備一覽<span class="zh-en">工業區規劃</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>設備</th><th>材料</th><th>功能</th><th>解鎖時機</th></tr>
+  <tr><td>木炭窯 Charcoal kiln</td><td>石頭×20＋火靈核心×5</td><td>木頭 → 木炭（熔煉燃料）</td><td>黑森林（燃燒者掉核心）</td></tr>
+  <tr><td>熔爐 Smelter</td><td>石頭×20＋火靈核心×5</td><td>熔煉銅、錫、廢鐵、銀（吃木炭）</td><td>黑森林</td></tr>
+  <tr><td>高爐 Blast furnace</td><td>石頭×20＋火靈核心×5＋鐵×10＋精細木×20</td><td>熔煉黑金屬碎片、火鐵（吃木炭）</td><td>擊敗莫德後（需工匠桌）</td></tr>
+  <tr><td>紡車／風車等</td><td>—</td><td>非金屬加工（亞麻線、大麥粉）</td><td>平原時期</td></tr>
+</table>
+</div>
+<ul>
+  <li>火靈核心（Surtling core）來源：黑森林地穴、沼澤火靈（Surtling）。沼澤的火靈刷新點用「挖低地面讓它們生成即溺水」可全自動農核心與煤炭。</li>
+  <li>熔爐兩側各有投入口：一側放礦、一側放木炭，煉好的錠從正面吐出——記得在出口放個箱子。</li>
+  <li>建議把「木炭窯×2＋熔爐×2＋高爐」集中蓋成工業區，位置緊鄰碼頭，礦下船直接進爐。</li>
+</ul>
+
+<h2>九、常見問題（QA）</h2>
+<h3>鹿角鎬到底能挖什麼？</h3>
+<p>銅、錫、石頭、沼澤淤泥堆（鐵）都挖得動；<strong>銀一定要鐵鎬</strong>，黑曜石也需要鐵鎬，火鐵要黑金屬鎬。青銅鎬與鹿角鎬能挖的東西相同，只是效率較高。</p>
+<h3>礦挖完會重生嗎？</h3>
+<p><strong>不會</strong>，礦脈是一次性的。但世界夠大，同生態域永遠找得到新礦脈；真的挖完了也可以搭船去探新大陸。</p>
+<h3>怎麼知道地下還有沒有礦？</h3>
+<p>對礦體揮鎬時只要準星還顯示礦物名稱就還有；整顆挖乾淨後地形會恢復成普通土石。銅礦建議直接沿邊緣挖壕溝確認整體輪廓。</p>
+<h3>金屬不夠用，優先做什麼？</h3>
+<p>通則：<strong>工具與鎬優先</strong>（加速下一階資源獲取）、再來武器、最後防具。青銅期先做鎬和斧，鐵期先做鐵鎬（為了銀），這樣進度最快。</p>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Mining" target="_blank" rel="noopener">Valheim Wiki – Mining</a> ·
+    <a href="https://valheim.fandom.com/wiki/Flametal_ore" target="_blank" rel="noopener">Valheim Wiki – Flametal ore</a> ·
+    <a href="https://valheim.fandom.com/wiki/Progression_guide" target="_blank" rel="noopener">Valheim Wiki – Progression guide</a> ·
+    <a href="https://www.pcgamesn.com/valheim/iron-guide" target="_blank" rel="noopener">PCGamesN – Valheim iron</a> ·
+    <a href="https://forum.gamer.com.tw/B.php?bsn=38700" target="_blank" rel="noopener">巴哈姆特 – 瓦爾海姆哈啦板</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，遊戲更新後細節（配方數值等）可能微調，以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

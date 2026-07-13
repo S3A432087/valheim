@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆 BOSS 攻略與進度路線圖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+.divider{border:none; border-top:1px solid var(--line); margin:40px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>BOSS 攻略與進度路線圖</h1>
+  <p class="sub">七大 BOSS 完整攻略：召喚物取得、祭壇尋找、進場前準備清單、打法弱點與獎勵能力，加上每個生態域的進場檢查清單。照著路線走就不會卡關。內容涵蓋至灰燼之地（Ashlands）版本。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#overview">進度總覽</a>
+  <a href="#eikthyr">🦌 艾克瑟</a>
+  <a href="#elder">🌲 長者</a>
+  <a href="#bonemass">🟢 骨質</a>
+  <a href="#moder">🐉 莫德</a>
+  <a href="#yagluth">🔥 尤格魯斯</a>
+  <a href="#queen">🐜 女王</a>
+  <a href="#fader">👑 費德</a>
+</nav>
+
+<h2 id="overview">一、進度總覽<span class="zh-en">整個遊戲的骨幹路線</span></h2>
+<p>瓦爾海姆的進度是一條清楚的循環：<strong>進新生態域 → 採新金屬 → 做新裝備 → 打 BOSS → 拿鑰匙道具進下一個生態域</strong>。生態域順序固定為：</p>
+<p style="text-align:center; font-size:16px;"><strong>草原 → 黑森林 → 沼澤 → 山區 → 平原 → 迷霧之地 → 灰燼之地</strong></p>
+<div class="tablebox">
+<table>
+  <tr><th>順序</th><th>BOSS</th><th>生態域</th><th>召喚需求</th><th>關鍵掉落</th><th>獎勵能力（Forsaken Power）</th><th>該階段裝備</th></tr>
+  <tr><td>1</td><td>艾克瑟 Eikthyr</td><td>草原</td><td>鹿戰利品 ×2</td><td>硬鹿角（做鹿角鎬）</td><td>跑跳耐力消耗大減</td><td>燧石／皮革</td></tr>
+  <tr><td>2</td><td>長者 The Elder</td><td>黑森林</td><td>古樹種子 ×3</td><td>沼澤鑰匙（開沼澤地穴）</td><td>伐木速度提升</td><td>青銅</td></tr>
+  <tr><td>3</td><td>骨質 Bonemass</td><td>沼澤</td><td>枯萎之骨 ×10</td><td>叉骨（探測銀礦）</td><td>物理抗性提升（最實用）</td><td>鐵</td></tr>
+  <tr><td>4</td><td>莫德 Moder</td><td>山區</td><td>龍蛋 ×3</td><td>龍之淚（做工匠桌）</td><td>航行永遠順風</td><td>銀／狼甲</td></tr>
+  <tr><td>5</td><td>尤格魯斯 Yagluth</td><td>平原</td><td>弗爾寧圖騰 ×5</td><td>後期配方材料；商人開賣雞蛋</td><td>元素抗性提升</td><td>黑金屬／亞麻</td></tr>
+  <tr><td>6</td><td>女王 The Queen</td><td>迷霧之地</td><td>破封者鑰匙（碎片合成）</td><td>魔力系統完全體</td><td>靈液（Eitr）回復提升</td><td>甲殼裝／魔法</td></tr>
+  <tr><td>7</td><td>費德 Fader</td><td>灰燼之地</td><td>鐘（堡壘碎片合成）</td><td>最終獎勵</td><td>最終能力</td><td>火鐵</td></tr>
+</table>
+</div>
+<div class="card">
+  <b class="tag">通用觀念</b>
+  <ul>
+    <li><strong>獎勵能力（Forsaken Power）</strong>：打倒 BOSS 後把戰利品掛上出生地石圈的石柱，按 <kbd>F</kbd> 啟用，效果持續 5 分鐘、冷卻 20 分鐘。隨時可以回石圈換。</li>
+    <li><strong>祭壇位置怎麼找</strong>：每個生態域的地城或遺跡裡有紅色符文石（Vegvisir），互動後會把最近的 BOSS 祭壇標在地圖上。</li>
+    <li><strong>食物比裝備重要</strong>：進 BOSS 戰前一定吃滿三格當前時期最好的食物（詳見<a href="val_food.html">食物圖鑑</a>），血量差距可以到兩三倍。</li>
+    <li><strong>先蓋前線基地</strong>：祭壇附近先立傳送門、床、儲物箱，死了才能快速回收裝備。</li>
+  </ul>
+</div>
+
+<h2 id="eikthyr">二、艾克瑟（Eikthyr）<span class="zh-en">第一王：閃電雄鹿</span></h2>
+<span class="biome">生態域：草原 Meadows　|　難度：★☆☆☆☆</span>
+<div class="card good">
+  <b class="tag">草原進場檢查清單</b>
+  燧石斧、燧石矛或燧石刀 ✔　木盾 ✔　皮革護甲一套（打鹿、豬取皮）✔　食物三格：烤肉＋烤脖頸龍肉＋漿果或蜂蜜 ✔　睡過覺有「充分休息」加成 ✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>召喚物</td><td><strong>鹿戰利品 ×2</strong>——獵鹿隨機掉落（潛行＋弓或矛）。放到祭壇上互動即召喚</td></tr>
+  <tr><td>找祭壇</td><td>出生地石圈旁的紅色符文石會直接標出位置，通常離出生點不遠</td></tr>
+  <tr><td>攻擊模式</td><td>前腳踩踏（近戰）、鹿角衝撞、範圍閃電</td></tr>
+  <tr><td>掉落</td><td><strong>硬鹿角</strong>（製作鹿角鎬，你的第一把鎬）、艾克瑟戰利品</td></tr>
+  <tr><td>獎勵能力</td><td>跑步與跳躍的耐力消耗大幅降低——前期探圖神技</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>牠的近戰攻擊前搖明顯，<strong>舉盾格擋或側滾</strong>後上去打兩三下就退。</li>
+  <li>閃電範圍攻擊看到牠低頭蓄力就跑開。</li>
+  <li>怕近戰就全程弓箭風箏，繞著祭壇柱子躲。</li>
+</ol>
+<div class="card">
+  <b class="tag">打完之後</b>
+  用硬鹿角做<strong>鹿角鎬</strong>，去黑森林挖銅礦、錫礦進入青銅時代。
+</div>
+
+<h2 id="elder">三、長者（The Elder）<span class="zh-en">第二王：巨樹人</span></h2>
+<span class="biome">生態域：黑森林 Black Forest　|　難度：★★☆☆☆</span>
+<div class="card good">
+  <b class="tag">黑森林進場檢查清單</b>
+  鹿角鎬（挖銅錫）✔　青銅武器＋青銅盾 ✔　銅甲或獸皮甲 ✔　<strong>火箭一大把（80 支以上）</strong> ✔　食物：香菇湯、烤肉、蜂王漿 ✔　祭壇旁先立傳送門 ✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>召喚物</td><td><strong>古樹種子 ×3</strong>——摧毀黑森林的灰矮人巢（紫色眼球狀）必掉，灰矮人薩滿與蠻兵也會掉。放到祭壇的火盆燒掉即召喚</td></tr>
+  <tr><td>找祭壇</td><td>黑森林的<strong>埋葬遺跡（地城）</strong>內常有紅色符文石標出位置</td></tr>
+  <tr><td>攻擊模式</td><td>遠程藤蔓連射（傷害很痛）、腳踏、從地面召喚樹根圍毆</td></tr>
+  <tr><td>弱點</td><td><strong>怕火</strong>——火箭是本場最佳解</td></tr>
+  <tr><td>掉落</td><td><strong>沼澤鑰匙</strong>（開啟沼澤的淹水地穴，鐵的來源）、長者戰利品</td></tr>
+  <tr><td>獎勵能力</td><td>伐木速度提升，順便能一斧撂倒普通樹群</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>祭壇周圍有巨石柱，<strong>躲在柱子後面擋藤蔓射擊</strong>，探頭放火箭再縮回去。</li>
+  <li>樹根召喚出來別戀戰，跑位換柱子。</li>
+  <li>牠移動緩慢，保持中距離風箏基本不會死；貼身近戰反而危險。</li>
+</ol>
+
+<h2 id="bonemass">四、骨質（Bonemass）<span class="zh-en">第三王：毒沼爛泥，全遊戲第一道門檻</span></h2>
+<span class="biome">生態域：沼澤 Swamp　|　難度：★★★★☆</span>
+<div class="card good">
+  <b class="tag">沼澤進場檢查清單</b>
+  沼澤鑰匙 ✔　鐵甲一套（地穴挖泥鐵渣煉鐵）✔　<strong>鐵狼牙棒或鐵錘（鈍擊武器）</strong> ✔　<strong>抗毒蜜酒（必備！）</strong> ✔　血量型食物：香腸、龜湯 ✔　火把或火源（沼澤常下雨）✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>召喚物</td><td><strong>枯萎之骨 ×10</strong>——沼澤地穴裡挖「泥漿堆」隨機掉出。放上大骷髏頭祭壇即召喚</td></tr>
+  <tr><td>找祭壇</td><td>沼澤地穴內的紅色符文石標出位置</td></tr>
+  <tr><td>攻擊模式</td><td>大範圍<strong>毒霧</strong>（持續掉血超痛）、近戰重擊、不斷召喚史萊姆與骷髏小怪</td></tr>
+  <tr><td>弱點</td><td>對砍擊、穿刺、弓箭<strong>幾乎免疫</strong>；<strong>只吃鈍擊與霜凍傷害</strong></td></tr>
+  <tr><td>掉落</td><td><strong>叉骨 Wishbone</strong>（裝備後探測地下銀礦、寶藏，山區必備）、骨質戰利品</td></tr>
+  <tr><td>獎勵能力</td><td><strong>物理抗性提升</strong>——之後打莫德、下平原、進迷霧之地都是首選能力，全遊戲最常用</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>開戰前喝<strong>抗毒蜜酒</strong>（效期十分鐘，記得補喝），沒有抗毒不用打，毒霧會把你耗死。</li>
+  <li>武器只帶鈍擊：<strong>鐵狼牙棒</strong>是標配。弓箭在這場幾乎沒用，霜箭勉強可以。</li>
+  <li>節奏：貼上去搥 2～3 下 → 牠抬手放毒霧 → 跑出毒圈 → 清掉召喚的小怪 → 再貼上去。</li>
+  <li>可以事先用鋤頭把祭壇附近墊高幾塊高地，站高處打（毒霧會飄上來，還是要跑位）。</li>
+</ol>
+<div class="card danger">
+  <b class="tag">最多人卡關的一場</b>
+  卡住九成是三個原因：沒帶抗毒蜜酒、用錯武器屬性（拿劍砍不動）、食物吃太差。把這三件事修正，骨質其實是拼耐心的 BOSS。
+</div>
+
+<h2 id="moder">五、莫德（Moder）<span class="zh-en">第四王：山巔冰龍</span></h2>
+<span class="biome">生態域：山區 Mountains　|　難度：★★★☆☆</span>
+<div class="card good">
+  <b class="tag">山區進場檢查清單</b>
+  <strong>抗凍手段</strong>：抗凍蜜酒或狼毛斗篷/狼甲 ✔　叉骨（找銀礦）✔　銀武器或鐵武器強化 ✔　好弓＋黑曜石箭/霜箭大量 ✔　抗毒蜜酒（山區也有毒龍）✔　食物：香腸、龜湯、洋蔥湯 ✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>召喚物</td><td><strong>龍蛋 ×3</strong>——山區的龍巢（發光紫蛋）撿取。<strong>一顆非常重且不可傳送</strong>，要一顆一顆搬到祭壇</td></tr>
+  <tr><td>找祭壇</td><td>山區石造遺跡、塔樓內的紅色符文石標出位置（祭壇本身就在某座山頂）</td></tr>
+  <tr><td>攻擊模式</td><td>飛行階段：俯衝＋冰凍彈幕；落地階段：咬擊、尾掃、大範圍冰吐息</td></tr>
+  <tr><td>掉落</td><td><strong>龍之淚</strong>（製作工匠桌 Artisan table，解鎖風車、石匠台等平原設施）、莫德戰利品</td></tr>
+  <tr><td>獎勵能力</td><td><strong>航行永遠順風</strong>——探圖與運金屬的航海神技</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>先在祭壇附近整地，蓋幾個小掩體（擋冰彈幕用）＋篝火（維持抗凍與休息加成）。</li>
+  <li><strong>飛行階段</strong>：躲掩體後拉弓射牠，冰彈幕來了就側移。</li>
+  <li><strong>落地階段</strong>：這是輸出窗口，繞到側面貼身砍，注意冰吐息的正面扇形範圍，被凍到移速會大減。</li>
+  <li>開骨質能力（物理抗性）可以大幅容錯。</li>
+</ol>
+
+<h2 id="yagluth">六、尤格魯斯（Yagluth）<span class="zh-en">第五王：腐朽巨王</span></h2>
+<span class="biome">生態域：平原 Plains　|　難度：★★★★☆</span>
+<div class="card good">
+  <b class="tag">平原進場檢查清單</b>
+  黑金屬武器＋黑金屬盾 ✔　亞麻甲（padded armor）✔　<strong>抗火蜜酒</strong> ✔　治療蜜酒 ✔　食物：麵包、洛克斯肉排、血布丁 ✔　小心蚊蟲（Deathsquito）一針半條命 ✔　祭壇旁挖壕溝或立土牆掩體 ✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>召喚物</td><td><strong>弗爾寧圖騰 ×5</strong>——弗爾寧（哥布林）村落裡的圖騰柱拆下，或狂戰士/薩滿掉落。放上巨大石手祭壇即召喚</td></tr>
+  <tr><td>找祭壇</td><td>平原的石堆遺跡內紅色符文石標出位置；祭壇外觀是一隻從地面伸出的巨大石手</td></tr>
+  <tr><td>攻擊模式</td><td><strong>隕石雨</strong>（大範圍轟炸）、火焰吐息橫掃、拳頭砸地放電</td></tr>
+  <tr><td>掉落</td><td>尤格魯斯掉落物（後期配方材料）、戰利品；<strong>擊敗後商人哈爾多開賣雞蛋</strong>（見<a href="valheim-taming.html">馴養攻略</a>）</td></tr>
+  <tr><td>獎勵能力</td><td>火焰、冰霜、閃電<strong>元素抗性提升</strong>——進迷霧之地與灰燼之地都好用</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>牠只有上半身、移動很慢，<strong>貼著牠身邊繞圈近戰</strong>反而是死角最多的安全位。</li>
+  <li>隕石雨全程移動就能閃，別站定放箭。</li>
+  <li>火焰吐息看準方向繞背，喝著抗火蜜酒容錯極高。</li>
+  <li>事前用鎬在祭壇周圍挖幾條壕溝／立石柱，需要喝水吃藥時進去躲。</li>
+</ol>
+
+<h2 id="queen">七、女王（The Queen）<span class="zh-en">第六王：蟲巢之主，唯一的室內戰</span></h2>
+<span class="biome">生態域：迷霧之地 Mistlands　|　難度：★★★★★</span>
+<div class="card good">
+  <b class="tag">迷霧之地進場檢查清單</b>
+  <strong>除霧燈（Wisplight）</strong>——沒有它整個生態域看不見 ✔　甲殼裝或魔法師裝 ✔　迷霧行者劍（Mistwalker，附霜凍）或魔法武器 ✔　靈液（Eitr）食物解鎖魔力條 ✔　治療蜜酒、體力蜜酒 ✔　膽汁炸彈（Bile bomb）✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>進場方式</td><td>不是召喚——要打進女王巢穴。收集<strong>封印碎片</strong>（清迷霧之地的「受感染礦坑」取得）合成<strong>破封者（Sealbreaker）鑰匙</strong>，開啟「受感染要塞」大門進去打</td></tr>
+  <tr><td>找巢穴</td><td>受感染礦坑內的紅色符文石標出要塞位置</td></tr>
+  <tr><td>攻擊模式</td><td>爪擊、毒息、鑽地瞬移、<strong>不斷召喚探索者（Seeker）與蟲卵小怪</strong>；戰場是狹窄的室內迴廊</td></tr>
+  <tr><td>掉落</td><td>女王戰利品與後期材料</td></tr>
+  <tr><td>獎勵能力</td><td><strong>靈液（Eitr）回復提升</strong>——魔法流玩家的核心能力</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>進門前吃滿三格（建議一格 Eitr 食物）、上骨質或尤格魯斯能力。</li>
+  <li>室內走廊狹窄，<strong>邊繞柱邊打、優先清小怪</strong>，被 Seeker 包夾是主要死因。</li>
+  <li>女王鑽地消失時準備好體力，牠會從別處衝出來。</li>
+  <li>膽汁炸彈對牠與蟲卵傷害優秀；霜凍武器能減速牠。</li>
+  <li>打輸沒關係，鑰匙開過的門一直是開的，裝備撿回來再進去（屍體在室內，比戶外好回收）。</li>
+</ol>
+
+<h2 id="fader">八、費德（Fader）<span class="zh-en">第七王：灰燼之地最終試煉</span></h2>
+<span class="biome">生態域：灰燼之地 Ashlands　|　難度：★★★★★</span>
+<div class="card good">
+  <b class="tag">灰燼之地進場檢查清單</b>
+  <strong>抗火蜜酒／抗火手段（必備）</strong> ✔　登陸用強化船（Drakkar）✔　火鐵（Flametal）裝備逐步成型 ✔　灰燼蜥坐騎（強烈推薦，見<a href="valheim-taming.html">馴養攻略</a>）✔　頂級食物與整排治療蜜酒 ✔　據點蓋石造（木建築會被燒）✔
+</div>
+<div class="tablebox">
+<table>
+  <tr><td>召喚方式</td><td>攻打灰燼之地的<strong>焦黑要塞（Charred Fortress）</strong>取得鐘的碎片，集滿合成後到費德祭壇使用即召喚</td></tr>
+  <tr><td>找祭壇</td><td>灰燼之地的遺跡與要塞內紅色符文石標出位置</td></tr>
+  <tr><td>攻擊模式</td><td>大範圍火焰近戰、流星轟炸、召喚焦炭大軍；全程站在火與熔岩交錯的地形上打</td></tr>
+  <tr><td>掉落</td><td>費德戰利品與最終獎勵</td></tr>
+  <tr><td>獎勵能力</td><td>最終獎勵能力（通關紀念，實際上你已經畢業了）</td></tr>
+</table>
+</div>
+<h3>打法</h3>
+<ol>
+  <li>登陸灰燼之地本身就是一場仗：船靠岸前清掉岸防，上岸先搶灘蓋石造據點＋傳送門。</li>
+  <li>打費德前把周邊刷怪點清乾淨，戰鬥中場外亂入是最大死因。</li>
+  <li>抗火蜜酒全程保持生效；<strong>騎灰燼蜥走位</strong>可以無視熔岩地形，機動性完全不同level。</li>
+  <li>流星轟炸看地面紅光提示跑位；近戰輸出抓牠大招收尾的空檔。</li>
+  <li>多人遊戲建議分工：一人拉仇恨、其他人輸出與清小怪。</li>
+</ol>
+
+<div class="card warn">
+  <b class="tag">之後呢？</b>
+  灰燼之地目前是最後一個 BOSS 生態域。正式版 1.0 將加入最終生態域「極北之地（Deep North）」與新 BOSS，本站屆時會更新對應攻略。
+</div>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Progression_guide" target="_blank" rel="noopener">Valheim Wiki – Progression guide</a> ·
+    <a href="https://valheim.fandom.com/wiki/Bosses" target="_blank" rel="noopener">Valheim Wiki – Bosses</a> ·
+    <a href="https://www.pcgamesn.com/valheim/bosses" target="_blank" rel="noopener">PCGamesN – Valheim bosses</a> ·
+    <a href="https://xgamingserver.com/blog/valheim-progression-guide/" target="_blank" rel="noopener">XGamingServer – Progression Guide</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，血量與數值刻意從略、以機制與流程為準；遊戲更新後細節可能微調，以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

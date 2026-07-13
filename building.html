@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆建築系統攻略</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+  --sup-blue:#3d66a0; --sup-green:#3d6b45; --sup-yellow:#9a6a10; --sup-orange:#b3541e; --sup-red:#8f3b2e;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+    --sup-blue:#93b8e6; --sup-green:#7dc188; --sup-yellow:#dcb35c; --sup-orange:#e07a45; --sup-red:#e08373;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+  --sup-blue:#93b8e6; --sup-green:#7dc188; --sup-yellow:#dcb35c; --sup-orange:#e07a45; --sup-red:#e08373;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+  --sup-blue:#3d66a0; --sup-green:#3d6b45; --sup-yellow:#9a6a10; --sup-orange:#b3541e; --sup-red:#8f3b2e;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+.sup{font-weight:700;}
+.sup.blue{color:var(--sup-blue);} .sup.green{color:var(--sup-green);} .sup.yellow{color:var(--sup-yellow);} .sup.orange{color:var(--sup-orange);} .sup.red{color:var(--sup-red);}
+.supbar{display:flex; gap:0; margin:14px 0; border:1px solid var(--line); border-radius:4px; overflow:hidden; font-size:13px; text-align:center; color:#fff;}
+.supbar div{flex:1; padding:6px 4px; font-weight:700;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>瓦爾海姆建築系統攻略</h1>
+  <p class="sub">看懂支撐力顏色、選對建材、堆滿舒適度：從「屋頂為什麼會塌」到防襲擊基地設計的完整建築教學。內容涵蓋至灰燼之地（Ashlands）版本。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#support">支撐力機制</a>
+  <a href="#material">建材等級表</a>
+  <a href="#comfort">舒適度系統</a>
+  <a href="#home">居家機制</a>
+  <a href="#station">工作站升級</a>
+  <a href="#defense">防禦工事</a>
+</nav>
+
+<h2 id="support">一、支撐力機制<span class="zh-en">為什麼我的屋頂會塌？</span></h2>
+<p>瓦爾海姆的建築有<strong>結構物理</strong>：每一塊建材都要能把重量「傳」回地面，傳不回去就會垮。手持鐵鎚指向建材時，它會依目前的支撐強度顯示顏色：</p>
+<div class="supbar" aria-hidden="true">
+  <div style="background:var(--sup-blue)">藍｜接地</div>
+  <div style="background:var(--sup-green)">綠｜很穩</div>
+  <div style="background:var(--sup-yellow)">黃｜普通</div>
+  <div style="background:var(--sup-orange)">橘｜勉強</div>
+  <div style="background:var(--sup-red)">紅｜快塌了</div>
+</div>
+<ul>
+  <li><strong>藍色</strong>＝直接接觸地面（或埋進地形），支撐力滿格，是所有結構的根。</li>
+  <li>每離開地面一段距離（往上疊或往旁邊延伸），支撐力就衰減一級：<strong>綠 → 黃 → 橘 → 紅</strong>。</li>
+  <li><strong>紅色再往外接東西，新的那塊會直接垮掉</strong>。屋頂塌的原因幾乎都是：離最近的「接地點」太遠了。</li>
+  <li>支撐力沿「連接鏈」計算——中間有一塊被打掉，後面整串會連鎖崩塌（拆屋時小心站位）。</li>
+  <li>每種建材的<strong>垂直傳遞距離遠大於水平延伸距離</strong>：柱子可以蓋很高，橫樑卻只能懸挑幾格，想外推就要在下面補柱子。</li>
+</ul>
+<h3>蓋大房子、高塔的正確做法</h3>
+<ol>
+  <li>先用高階建材（石柱、鐵加固木樑）做<strong>骨架</strong>：柱子落地、每隔幾格一根。</li>
+  <li>木牆、屋頂再「掛」在骨架上——木頭只要接到附近的高階骨架，就等於重新從高支撐點起算。</li>
+  <li>大跨距屋頂在屋脊下方補<strong>核心木柱或鐵樑</strong>；顏色轉橘之前就要補支撐，不要等變紅。</li>
+  <li>善用地形：用鋤頭抬高地面或把柱子種進土裡，製造更多「藍色接地點」。</li>
+</ol>
+<div class="card good">
+  <b class="tag">快速檢查法</b>
+  蓋每一塊之前看一眼顏色：全程保持在<strong>綠～黃</strong>之間施工最安全；出現橘色就先補柱再繼續。手殘塌樓不會浪費材料——崩塌的建材會 100% 掉回地上讓你撿。
+</div>
+
+<h2 id="material">二、建材支撐等級表<span class="zh-en">越後期的材料，撐得越高越遠</span></h2>
+<div class="tablebox">
+<table>
+  <tr><th>建材</th><th>解鎖時期</th><th>支撐特性</th><th>備註</th></tr>
+  <tr><td>木頭 Wood</td><td>開局（工作台）</td><td>基本款，橫向懸挑短</td><td>牆、地板、屋頂的主力；怕雨（見下）</td></tr>
+  <tr><td>核心木 Core wood</td><td>黑森林（砍松樹）</td><td>垂直支撐比木頭好很多</td><td>柱、長樑專用，蓋高屋頂的第一個升級</td></tr>
+  <tr><td>石頭 Stone</td><td>沼澤拿鐵後（石匠台）</td><td>垂直支撐極強、橫向極差</td><td>石牆石柱是中期最好的「地基與骨架」；石頭只能疊在石頭或地面上，懸空延伸很短</td></tr>
+  <tr><td>鐵加固木 Wood iron</td><td>沼澤（鐵）</td><td>全遊戲前中期最強樑柱</td><td>吃鐵很兇但跨距超長，大廳、橋樑必備</td></tr>
+  <tr><td>黑大理石 Black marble</td><td>迷霧之地</td><td>類似石頭的高級版</td><td>要黑鍛造相關工作站，質感與強度俱佳</td></tr>
+  <tr><td>灰石 Grausten</td><td>灰燼之地</td><td>目前最強石材</td><td>耐火，蓋在灰燼之地的據點用它，也解鎖新造型建件</td></tr>
+</table>
+</div>
+<div class="card">
+  <b class="tag">組合思路</b>
+  骨架用當前最高階（石／鐵樑／灰石）、外皮用木頭省資源，是老玩家的標準蓋法。純木建築大約 4～5 層樓就到極限，混骨架後高度幾乎隨你蓋。
+</div>
+
+<h2 id="comfort">三、舒適度系統<span class="zh-en">Comfort：休息 buff 的時長來源</span></h2>
+<p>在有火、有屋頂的地方待幾秒會獲得「休息中」，離開後轉為<strong>「充分休息（Rested）」buff</strong>：大幅提升生命與體力回復速度、加快技能成長。這個 buff 的<strong>持續分鐘數＝基礎 8 分鐘＋你的舒適度總和</strong>，所以家裡舒適度越高，出門冒險的續航越久。</p>
+<h3>舒適度怎麼算</h3>
+<ul>
+  <li>站在家具附近時，系統統計範圍內的舒適度來源加總。</li>
+  <li><strong>同類家具只計最高的一件</strong>：放兩張椅子不會加兩次，但「椅子＋桌子＋地毯」是不同類，可以疊加。</li>
+  <li>各類代表：營火／壁爐（火源）、庇護所（有牆有頂）、床（升級床更高）、椅凳（王座最高）、桌子、地毯（鹿皮／狼皮／洛克斯皮屬不同種）、旗幟、蜜酒桶架等裝飾，各給 1～2 點左右。</li>
+  <li>隨版本推進新家具不斷加入，灰燼之地版本的舒適度上限已可堆到 20 以上——追求極限可查 Wiki 的 Comfort 清單逐項擺。</li>
+</ul>
+<div class="card good">
+  <b class="tag">實用配置（中期就做得到）</b>
+  壁爐＋升級床＋椅子＋桌子＋一張獸皮地毯＋旗幟，舒適度輕鬆破 10，出門一趟 18 分鐘以上的 Rested。把這組家具塞在傳送門房，每次回家補給順便刷新 buff。
+</div>
+
+<h2 id="home">四、居家機制<span class="zh-en">煙囪、防雨與防怪</span></h2>
+<h3>煙會殺人：記得留煙囪</h3>
+<ul>
+  <li>室內生火會產生<strong>煙霧</strong>，煙積在天花板散不掉，人站在煙裡會持續扣血（窒息）。</li>
+  <li>解法：火源正上方留開口做煙囪（屋頂交錯留縫、或用半牆疊出通道），煙會往上飄出去；雨天煙囪口用 45° 屋頂片斜蓋，煙出得去、雨進不來。</li>
+  <li>營火不能直接放木地板上（會燒），要放在地面、石板或用鋤頭墊土；吊火盆（Brazier）是安全的室內照明選項。</li>
+</ul>
+<h3>木頭怕雨：屋簷要蓋夠</h3>
+<ul>
+  <li>木建材淋雨會慢慢損耗，<strong>最低掉到 50% 耐久就停</strong>（不會因雨直接壞），但外觀變深、結構變脆。</li>
+  <li>只要上方有屋頂遮蔽就不會淋雨；屋簷多外推一格，牆面就能保持全新。石頭、大理石、灰石<strong>不怕雨</strong>，外牆用石材可以一勞永逸。</li>
+</ul>
+<h3>工作台覆蓋範圍＝你的「領地」</h3>
+<ul>
+  <li>工作台有約 <strong>20 公尺半徑</strong>的覆蓋圈：圈內才能建造，且<strong>圈內不會自然刷怪</strong>。</li>
+  <li>基地周邊多埋幾個工作台（可以藏在小屋或地下）把整個腹地蓋滿，就不會有灰矮人在你家院子裡冒出來。</li>
+  <li>工作台要「有牆有頂」才能用來製作物品，但只當防刷怪標記的話露天擺也有效。</li>
+</ul>
+
+<h2 id="station">五、工作站與升級件<span class="zh-en">工作台不是蓋完就好</span></h2>
+<p>每個工作站都能靠<strong>放在附近的擴充件</strong>升級，等級決定你能做／能升級的裝備上限。擴充件只要在工作站範圍內即可，不用貼著放。</p>
+<div class="tablebox">
+<table>
+  <tr><th>工作站</th><th>解鎖</th><th>升級擴充件</th></tr>
+  <tr><td>工作台 Workbench</td><td>開局</td><td>砧板、曬皮架、木工彎刀台、工具架等，逐步升到 Lv5 上下</td></tr>
+  <tr><td>鍛造爐 Forge</td><td>黑森林（銅錫）</td><td>風箱、鐵砧組、冷卻桶、鍛造工具架等</td></tr>
+  <tr><td>石匠台 Stonecutter</td><td>沼澤（鐵）</td><td>解鎖石造建築與磨刀石，本身也是建材工作站</td></tr>
+  <tr><td>工匠桌 Artisan table</td><td>擊敗莫德後</td><td>風車、紡車等平原設施的前置</td></tr>
+  <tr><td>黑爐 Black forge／符文桌 Galdr table</td><td>迷霧之地</td><td>各自有透鏡、風箱等迷霧之地擴充件</td></tr>
+</table>
+</div>
+<div class="card warn">
+  <b class="tag">常見卡關</b>
+  「為什麼裝備不能升到 +3？」→ 十之八九是工作站等級不夠，回去補擴充件；每個擴充件種類只算一次，重複放同一種沒有用。
+</div>
+
+<h2 id="defense">六、防禦工事<span class="zh-en">襲擊事件來了也不怕</span></h2>
+<p>遊戲會隨進度觸發「襲擊事件」（畫面出現紅圈與標語，如「群獸來襲」），怪物直接朝你的基地進攻。物理防線比武力可靠：</p>
+<div class="tablebox">
+<table>
+  <tr><th>工事</th><th>工具</th><th>特性</th></tr>
+  <tr><td>土牆</td><td>鋤頭＋石頭（抬升地形）</td><td><strong>怪物打不壞地形</strong>，是全遊戲最強城牆；沿基地外圍抬 4 格以上</td></tr>
+  <tr><td>壕溝</td><td>鎬（往下挖）</td><td>同樣不可破壞，挖一圈寬 2 格深溝，留一座可拆的木橋當門</td></tr>
+  <tr><td>尖樁 Stakewall</td><td>工作台（木）</td><td>前期應急；會被巨魔和後期怪打壞，中後期只當減速帶</td></tr>
+  <tr><td>石牆</td><td>石匠台</td><td>耐打、美觀，配土牆內外雙層更保險</td></tr>
+</table>
+</div>
+<ul>
+  <li>豬圈、雞舍、農田都要圈進防線內——襲擊怪會優先打你的動物和建築。</li>
+  <li>巨魔襲擊（「大地在震動」）是前中期最大威脅，木造防線擋不住，務必及早改土牆或壕溝。</li>
+  <li>把主基地蓋在小島、河灣或用地形三面環水，天然免疫大多數襲擊路線。</li>
+</ul>
+<div class="card good">
+  <b class="tag">終極懶人解</b>
+  「壕溝一圈＋工作台鋪滿防刷怪＋傳送門房集中舒適度家具」——這套組合做完，基地從此高枕無憂，之後的心力都可以拿去蓋漂亮的房子。
+</div>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Building" target="_blank" rel="noopener">Valheim Wiki – Building</a> ·
+    <a href="https://valheim.fandom.com/wiki/Comfort" target="_blank" rel="noopener">Valheim Wiki – Comfort</a> ·
+    <a href="https://valheim.fandom.com/wiki/Workbench" target="_blank" rel="noopener">Valheim Wiki – Workbench</a> ·
+    <a href="https://www.pcgamesn.com/valheim/building-tips" target="_blank" rel="noopener">PCGamesN – Building tips</a> ·
+    <a href="https://forum.gamer.com.tw/B.php?bsn=38700" target="_blank" rel="noopener">巴哈姆特 – 瓦爾海姆哈啦板</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，支撐與舒適度細節可能隨更新微調，以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

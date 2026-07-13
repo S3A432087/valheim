@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆釣魚攻略</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>瓦爾海姆釣魚攻略</h1>
+  <p class="sub">從商人買竿開始，到各生態域魚種、進階魚餌合成、操作技巧與魚料理。釣魚是遊戲中期之後穩定又悠閒的高級食材來源。</p>
+</header>
+
+<nav class="toc">
+  <a href="index.html">⌂ 首頁</a>
+  <a href="#start">入門購買</a>
+  <a href="#howto">操作教學</a>
+  <a href="#fish">魚種與魚餌</a>
+  <a href="#cook">魚料理</a>
+</nav>
+
+<h2 id="start">一、入門：跟哈爾多買釣具<span class="zh-en">Fishing rod &amp; Bait</span></h2>
+<p>釣竿和基礎魚餌<strong>無法自己製作</strong>，只能向黑森林的商人<strong>哈爾多（Haldor）</strong>購買：</p>
+<div class="tablebox">
+<table>
+  <tr><th>商品</th><th>價格</th><th>備註</th></tr>
+  <tr><td>釣竿（Fishing rod）</td><td>350 金幣</td><td>買一支就好，耐久用完可修理</td></tr>
+  <tr><td>魚餌（Fishing bait）×50</td><td>10 金幣</td><td>基礎餌，也是所有進階魚餌的合成材料，多囤幾組</td></tr>
+</table>
+</div>
+<p>金幣來源：黑森林墓穴、沼澤地穴的寶箱，或把琥珀、紅寶石等珍品賣給哈爾多。</p>
+
+<h2 id="howto">二、操作教學<span class="zh-en">拋竿 → 上鉤 → 收線</span></h2>
+<ol>
+  <li>裝備釣竿，把魚餌放在物品欄（用 <kbd>滑鼠中鍵</kbd> 或裝備選單選擇要用的餌）。</li>
+  <li><strong>按住左鍵蓄力</strong>決定拋竿距離，放開拋出。</li>
+  <li>等魚游過來咬鉤——浮標會下沉並發出聲音，畫面顯示「上鉤了！」。</li>
+  <li>此時<strong>按住左鍵收線</strong>。收線會消耗體力，魚掙扎時消耗特別大；體力快見底就先放開喘口氣，魚不會馬上跑掉。</li>
+  <li>把魚拉到岸邊或淺水，走過去按 <kbd>E</kbd> 撿起。</li>
+</ol>
+<div class="card good">
+  <b class="tag">技巧</b>
+  <ul>
+    <li>釣魚有獨立技能等級，等級越高收線越省體力，越能對付深海大魚。</li>
+    <li>吃滿三格<strong>體力型食物</strong>再釣，大魚全靠體力硬拉。</li>
+    <li>魚有 1★／2★ 版本，體型更大、給的生魚肉更多，但也更難拉。</li>
+    <li>體力耗盡時魚會掙脫，餌也會沒收，所以別硬撐。</li>
+  </ul>
+</div>
+
+<h2 id="fish">三、各生態域魚種與魚餌<span class="zh-en">釣什麼、用什麼餌</span></h2>
+<p>進階魚餌的合成公式一律是：<strong>基礎魚餌 ×20 ＋ 該生態域菁英怪的戰利品 ×1</strong>，在工作台合成（取得對應戰利品後配方自動解鎖）。也就是說，想釣哪裡的魚，先去獵那裡的菁英怪。</p>
+<div class="tablebox">
+<table>
+  <tr><th>生態域 / 水域</th><th>代表魚種</th><th>魚餌</th></tr>
+  <tr><td>草原・黑森林（淡水）</td><td>鱸魚（Perch）、梭子魚（Pike）</td><td>基礎魚餌即可</td></tr>
+  <tr><td>海洋</td><td>鮪魚（Tuna）</td><td>基礎魚餌即可</td></tr>
+  <tr><td>黑森林水域</td><td>巨魚（Trollfish）</td><td>山妖餌（山妖戰利品合成）</td></tr>
+  <tr><td>沼澤</td><td>巨鯡魚（Giant herring）</td><td>沉重餌（憎惡戰利品合成）</td></tr>
+  <tr><td>山區（洞穴水池）</td><td>四鰭魚（Tetra）</td><td>寒冷餌（芬林戰利品合成）</td></tr>
+  <tr><td>平原水域</td><td>石斑魚等</td><td>平原系魚餌（平原菁英怪戰利品合成）</td></tr>
+  <tr><td>迷霧之地</td><td>鮟鱇魚（Anglerfish）</td><td>迷霧系魚餌</td></tr>
+  <tr><td>灰燼之地（熔岩！）</td><td>熔岩魚（Magmafish）</td><td>灰燼系魚餌，直接對熔岩拋竿</td></tr>
+</table>
+</div>
+<div class="card warn">
+  <b class="tag">注意</b>
+  各進階魚餌對應的戰利品，取得後遊戲內合成選單會直接顯示配方，以遊戲內為準。用錯餌的水域魚不會咬鉤——確認你的餌和目標魚是同一個生態域。
+</div>
+
+<h2 id="cook">四、魚的處理與料理<span class="zh-en">從魚到食物</span></h2>
+<ul>
+  <li>釣起的魚在物品欄按右鍵「處理」會變成<strong>生魚肉（Raw fish）</strong>，體型越大、星級越高給越多塊。</li>
+  <li>生魚肉可直接在烤肉架烤成烤魚，也是多道中後期高級料理的材料（如魚捲等迷霧之地食譜）。</li>
+  <li>完整食物數值與最佳組合請看 <a href="val_food.html">食物圖鑑</a>。</li>
+</ul>
+<div class="card">
+  <b class="tag">冷知識</b>
+  不想買釣竿也能徒手抓魚——把淺灘的魚逼到岸邊按 <kbd>E</kbd> 直接撿，前期偶爾可行，但效率遠不如釣竿。
+</div>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Fishing" target="_blank" rel="noopener">Valheim Wiki – Fishing</a> ·
+    <a href="https://valheim.fandom.com/wiki/Fish" target="_blank" rel="noopener">Valheim Wiki – Fish</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，細節數值以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>

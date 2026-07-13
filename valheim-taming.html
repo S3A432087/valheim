@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>瓦爾海姆馴養全攻略</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+    --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+    --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+    --tag-bg:#28322b;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161d19; --panel:#1e2721; --ink:#dde3d8; --muted:#93a091; --line:#33403a;
+  --accent:#e2a94f; --accent-soft:#2c3327; --ember:#e07a45;
+  --good:#7dc188; --warn:#dcb35c; --danger:#e08373;
+  --tag-bg:#28322b;
+}
+:root[data-theme="light"]{
+  --bg:#f3f1e8; --panel:#faf8f0; --ink:#2a3129; --muted:#5d6659; --line:#d8d4c4;
+  --accent:#8a5a1e; --accent-soft:#f0e4cc; --ember:#b3541e;
+  --good:#3d6b45; --warn:#9a6a10; --danger:#8f3b2e;
+  --tag-bg:#e9e4d2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif; line-height:1.75; margin:0;}
+.wrap{max-width:860px; margin:0 auto; padding:0 20px 80px;}
+header.hero{padding:56px 0 28px; border-bottom:3px double var(--accent);}
+.hero .rune{color:var(--accent); letter-spacing:.35em; font-size:13px; font-weight:700; text-transform:uppercase;}
+h1{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:clamp(30px,5vw,44px); margin:8px 0 10px; line-height:1.25; text-wrap:balance;}
+.hero p.sub{color:var(--muted); margin:0; max-width:38em;}
+nav.toc{position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 0; margin-bottom:8px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:14px;}
+nav.toc a{color:var(--accent); text-decoration:none; font-weight:600;}
+nav.toc a:hover, nav.toc a:focus{text-decoration:underline; outline:none;}
+h2{font-family:"Noto Serif TC","PMingLiU",Georgia,serif; font-size:26px; margin:52px 0 6px; padding-top:8px; text-wrap:balance;}
+h2 .zh-en{font-size:14px; color:var(--muted); font-family:"Noto Sans TC",sans-serif; font-weight:400; margin-left:10px;}
+h3{font-size:18px; margin:26px 0 6px;}
+p{margin:10px 0;}
+.biome{display:inline-block; background:var(--tag-bg); color:var(--muted); border:1px solid var(--line); border-radius:3px; padding:1px 10px; font-size:13px; margin-bottom:6px;}
+table{border-collapse:collapse; width:100%; font-size:14.5px; margin:14px 0; font-variant-numeric:tabular-nums;}
+.tablebox{overflow-x:auto;}
+th,td{border:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top;}
+th{background:var(--accent-soft); font-weight:700; white-space:nowrap;}
+td:first-child{white-space:nowrap; color:var(--muted); font-weight:600;}
+ol,ul{padding-left:1.5em; margin:10px 0;}
+li{margin:6px 0;}
+li::marker{color:var(--accent); font-weight:700;}
+.card{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); padding:14px 18px; margin:16px 0; border-radius:4px;}
+.card.warn{border-left-color:var(--warn);}
+.card.danger{border-left-color:var(--danger);}
+.card.good{border-left-color:var(--good);}
+.card b.tag{display:block; font-size:13px; letter-spacing:.15em; margin-bottom:4px;}
+.card.warn b.tag{color:var(--warn);} .card.danger b.tag{color:var(--danger);} .card.good b.tag{color:var(--good);} .card b.tag{color:var(--accent);}
+kbd{background:var(--tag-bg); border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 6px; font-family:Consolas,monospace; font-size:13px;}
+footer{margin-top:64px; border-top:1px solid var(--line); padding-top:18px; font-size:13.5px; color:var(--muted);}
+footer a{color:var(--accent);}
+strong{color:var(--ember);}
+.divider{border:none; border-top:1px solid var(--line); margin:40px 0 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="rune">VALHEIM · 英靈神殿</div>
+  <h1>瓦爾海姆馴養全攻略</h1>
+  <p class="sub">五種可馴養生物完整教學：野豬、狼、洛克斯、雞、灰燼蜥，含馴化機制原理、繁殖與星級遺傳、騎乘系統與常見問題。內容涵蓋至灰燼之地（Ashlands）版本。</p>
+</header>
+
+<nav class="toc">
+  <a href="#mech">核心機制</a>
+  <a href="#boar">🐗 野豬</a>
+  <a href="#wolf">🐺 狼</a>
+  <a href="#lox">🐂 洛克斯</a>
+  <a href="#hen">🐔 雞</a>
+  <a href="#asksvin">🦎 灰燼蜥</a>
+  <a href="#breed">繁殖與星級</a>
+  <a href="#faq">常見問題</a>
+</nav>
+
+<h2 id="mech">一、馴化核心機制<span class="zh-en">先懂原理，馴什麼都簡單</span></h2>
+<p>瓦爾海姆的馴化原理全部相同，只差在「餵什麼」和「怎麼困住牠」。動物滿足以下條件時，就會去吃你丟在地上的食物：</p>
+<ul>
+  <li><strong>牠餓了</strong>——動物每隔一段時間會重新變餓，馴化過程中要持續補食。</li>
+  <li><strong>牠沒有受驚</strong>——頭上沒有紅色驚嘆號（警戒）或黃色驚嘆號（起疑）。</li>
+  <li>食物在牠<strong>約 10 公尺內</strong>，且牠走得到（隔著牆丟是沒用的）。</li>
+</ul>
+<p>吃下第一份食物後，動物進入「馴化中」狀態，頭上會定時冒出<strong>黃色愛心</strong>；把準星指向牠可以看到馴化百分比。馴化需要累積約 <strong>30 分鐘（現實時間，約等於一個遊戲日）</strong>的「平靜時間」——期間牠一旦受驚（看到未潛行的玩家、被攻擊、附近有怪或火），<strong>進度會暫停但不會歸零</strong>，冷靜下來就繼續。</p>
+<div class="card">
+  <b class="tag">通用鐵則</b>
+  <ul>
+    <li><strong>圍欄旁絕對不要有火</strong>：火把、營火、壁爐都會讓野豬和狼永遠處於受驚狀態，馴化卡死最常見的原因就是這個。</li>
+    <li>丟完食物就<strong>蹲下潛行離開</strong>，或躲到牠看不到的地方。</li>
+    <li>千萬不要打牠，也別讓灰矮人等野怪靠近圍欄。</li>
+    <li>馴化完成會跳出訊息，之後牠不再怕你，可以按 <kbd>E</kbd> 摸摸牠、幫牠取名字，牠也永遠不會消失（despawn）。</li>
+    <li>想收穫時用<strong>屠刀（Butcher knife）</strong>攻擊才能傷害已馴化動物（青銅×2＋木頭×2 在工作台製作）。</li>
+  </ul>
+</div>
+
+<div class="tablebox">
+<table>
+  <tr><th>生物</th><th>生態域</th><th>食物</th><th>可繁殖</th><th>可騎乘</th><th>可下令跟隨</th></tr>
+  <tr><td>野豬</td><td>草原</td><td>漿果、蘑菇、根莖類</td><td>✔</td><td>✘</td><td>✘</td></tr>
+  <tr><td>狼</td><td>山區</td><td>各種生肉</td><td>✔</td><td>✘</td><td>✔</td></tr>
+  <tr><td>洛克斯</td><td>平原</td><td>雲莓、大麥、亞麻</td><td>✔</td><td>✔（洛克斯鞍）</td><td>✘</td></tr>
+  <tr><td>雞</td><td>商人購蛋孵化</td><td>各種種子</td><td>✔（下蛋）</td><td>✘</td><td>✘</td></tr>
+  <tr><td>灰燼蜥</td><td>灰燼之地</td><td>各種生肉</td><td>✔（下蛋）</td><td>✔（灰燼蜥鞍）</td><td>✔</td></tr>
+</table>
+</div>
+
+<h2 id="boar">二、野豬（Boar）<span class="zh-en">新手第一隻，皮革碎片自由</span></h2>
+<span class="biome">生態域：草原 Meadows　|　難度：★☆☆☆☆</span>
+<div class="tablebox">
+<table>
+  <tr><td>吃什麼</td><td>覆盆子、藍莓、蘑菇、胡蘿蔔、蕪菁、洋蔥（生的丟地上即可，煮過的不吃）</td></tr>
+  <tr><td>掉落物</td><td>生豬肉、皮革碎片（Leather scraps）——前期弓、盔甲的重要材料</td></tr>
+  <tr><td>圍欄需求</td><td>圓木柵欄（Roundpole fence）就夠，野豬不太會拆</td></tr>
+</table>
+</div>
+<h3>步驟教學</h3>
+<ol>
+  <li>在基地附近用圓木柵欄蓋一個圍欄（約 4×4 以上），<strong>留一個缺口當入口</strong>，可做一段斜坡或用門。</li>
+  <li>到草原找野豬（海邊、遺跡附近常見；草原的「野豬符文石」周圍會固定重生野豬）。</li>
+  <li><strong>讓牠看到你並攻擊你</strong>，然後邊跑邊回頭確認牠有跟上，把牠一路引進圍欄。</li>
+  <li>牠進去後立刻跳出圍欄、封住缺口。</li>
+  <li>丟 5～10 個漿果或蘑菇進去，<strong>蹲下潛行走遠</strong>。</li>
+  <li>看到牠頭上冒黃色愛心就成功開始了，之後偶爾回來補食物，約 30 分鐘完成馴化。</li>
+</ol>
+<div class="card warn">
+  <b class="tag">注意</b>
+  圍欄附近不能有任何火源；雷雨天閃電不會劈豬但野怪襲擊事件（「群獸來襲」）會攻擊你的豬，圍欄外可加一圈尖樁或土牆保護。用鋤頭把圍欄內地面墊高或用鎬挖成淺坑，防止牠受驚亂撞卡出去。
+</div>
+
+<h2 id="wolf">三、狼（Wolf）<span class="zh-en">最強戰寵，帶狼群打 BOSS</span></h2>
+<span class="biome">生態域：山區 Mountains　|　難度：★★★★☆</span>
+<div class="tablebox">
+<table>
+  <tr><td>吃什麼</td><td>各種生肉：生肉（豬/鹿）、脖頸龍尾巴、生魚、兔肉、雞肉、洛克斯肉都可以</td></tr>
+  <tr><td>掉落物</td><td>狼肉、狼皮（狼甲、狼斗篷必備）、狼牙</td></tr>
+  <tr><td>圍欄需求</td><td>狼會咬壞木柵欄——用<strong>鎬挖的地形坑</strong>或石牆最穩</td></tr>
+  <tr><td>特殊能力</td><td>馴化後按 <kbd>E</kbd> 可下令「跟隨」，帶去打架；再按一次改為原地等待</td></tr>
+</table>
+</div>
+<h3>步驟教學</h3>
+<ol>
+  <li>先準備好防寒蜜酒或狼斗篷再上山。</li>
+  <li>推薦<strong>挖坑法</strong>：用鐵鎬在山坡挖一個深 2 格以上的坑，或蓋一個石牆圍欄，自己站在高處安全點。</li>
+  <li>讓狼追你，繞著坑跑讓牠掉進去（狼會跳，坑要夠深）；或站在坑對面讓牠衝過來摔進去。</li>
+  <li>丟 5～10 塊生肉進坑，<strong>走遠到牠解除警戒</strong>（頭上紅色驚嘆號消失），潛行等待。</li>
+  <li>受驚會暫停進度沒關係，保持距離等牠冷靜就會繼續，約 30 分鐘完成。</li>
+</ol>
+<div class="card danger">
+  <b class="tag">二星狼重點：只在夜晚生成，白天會消失！</b>
+  二星狼（傷害與掉落是普通狼的三倍）<strong>只在夜間生成</strong>，而且天亮後若你離開太遠，牠會直接消失。對策：整個馴化過程<strong>人必須待在附近</strong>（別跑遠、別傳送走、別睡過頭離開），撐到馴化 100% 完成後，牠就永遠不會消失了。很多人馴到一半白天跑回家，回來狼就不見，就是這個機制。
+</div>
+<div class="card good">
+  <b class="tag">狼群戰術</b>
+  馴化一對狼後在山上或運回基地繁殖（見下方繁殖章節），養出 10 隻以上的二星狼群，下令跟隨後可以硬扛沼澤 BOSS 古代之種、甚至協助打莫德。注意跟隨中的狼會游泳追你，搭船跨海容易弄丟，長途移動建議先下令原地等待。
+</div>
+
+<h2 id="lox">四、洛克斯（Lox）<span class="zh-en">平原坦克坐騎</span></h2>
+<span class="biome">生態域：平原 Plains　|　難度：★★★☆☆</span>
+<div class="tablebox">
+<table>
+  <tr><td>吃什麼</td><td>雲莓、大麥、亞麻</td></tr>
+  <tr><td>掉落物</td><td>洛克斯肉、洛克斯毛皮（斗篷、地毯、平原裝備材料）</td></tr>
+  <tr><td>圍欄需求</td><td>牠一撞木牆就碎——用<strong>石牆</strong>或直接挖地形坑；其實也可以完全不用圍欄（見下）</td></tr>
+  <tr><td>特殊能力</td><td>可騎乘！馴化後裝上洛克斯鞍（皮革碎片×10、亞麻線×20、黑金屬×15）</td></tr>
+</table>
+</div>
+<h3>步驟教學（免圍欄流）</h3>
+<ol>
+  <li>帶一大把雲莓到平原，找一隻落單的洛克斯（避開附近有弗爾寧村落的）。</li>
+  <li><strong>全程潛行</strong>，繞到牠附近把 10 顆以上雲莓丟在牠的活動範圍內。</li>
+  <li>潛行退到遠處（別讓牠看到你），牠自己會走過去吃。</li>
+  <li>之後每隔幾分鐘潛行回來補食物即可，約 30 分鐘完成。洛克斯活動範圍不大，通常不會走丟；不放心就用鎬在牠周圍挖一圈溝。</li>
+</ol>
+<div class="card">
+  <b class="tag">騎乘教學</b>
+  馴化後在牠附近開工作台，對牠使用洛克斯鞍裝上，按 <kbd>E</kbd> 騎上。<kbd>W</kbd> 前進、<kbd>Shift</kbd> 衝刺、<kbd>Space</kbd> 下坡跳、按住攻擊鍵可以用洛克斯衝撞踩踏敵人。騎乘時牠的體力條會顯示在畫面上，耗盡要讓牠休息。洛克斯是移動堡壘：血量 1000、對常見攻擊有抗性，帶著牠在平原閒逛基本上是無敵的。
+</div>
+
+<h2 id="hen">五、雞（Hen / Chicken）<span class="zh-en">迷霧之地料理的蛋來源</span></h2>
+<span class="biome">解鎖條件：擊敗第五王 尤格魯斯（Yagluth）　|　難度：★☆☆☆☆</span>
+<div class="tablebox">
+<table>
+  <tr><td>怎麼取得</td><td>擊敗尤格魯斯後，黑森林商人哈爾多（Haldor）開始販售「蛋」，一顆 <strong>1,500 金幣</strong>（買一顆就夠，之後自己生）</td></tr>
+  <tr><td>吃什麼</td><td>各種種子：胡蘿蔔種子、蕪菁種子、洋蔥種子、山毛櫸種子、樺樹種子等，也吃大麥</td></tr>
+  <tr><td>產出</td><td>蛋（迷霧之地多道高級料理的材料，也能直接煮）、雞肉、羽毛</td></tr>
+</table>
+</div>
+<h3>步驟教學</h3>
+<ol>
+  <li>把買來的蛋<strong>放在營火或壁爐附近的地上</strong>（準星指著蛋會顯示「溫暖」字樣才有效；顯示「寒冷」就是離火太遠）。</li>
+  <li>保持溫暖幾分鐘後孵出小雞（Chick），小雞天生就是馴化狀態。</li>
+  <li>約 30 分鐘長成雞。<strong>養兩隻以上</strong>並持續餵種子，牠們就會開始下蛋。</li>
+  <li>撿到的蛋放火邊＝孵新雞，放進鍋裡＝料理。雞舍建議全室內、地板墊高，防止牠們亂跑和被怪打死。</li>
+</ol>
+<div class="card warn">
+  <b class="tag">注意</b>
+  雞非常脆弱，一隻灰矮人丟石頭就能砸死牠。雞舍務必做在圍牆內的封閉建築裡，並留意「襲擊事件」。蛋不會自己壞掉，可以囤。
+</div>
+
+<h2 id="asksvin">六、灰燼蜥（Asksvin）<span class="zh-en">灰燼之地神速坐騎，可跑過熔岩</span></h2>
+<span class="biome">生態域：灰燼之地 Ashlands　|　難度：★★★★★（偷蛋流 ★★☆☆☆）</span>
+<div class="tablebox">
+<table>
+  <tr><td>吃什麼</td><td>各種生肉（生肉、鹿肉、兔肉、雞肉、脖頸龍尾巴、洛克斯肉等）</td></tr>
+  <tr><td>掉落物</td><td>灰燼蜥肉、灰燼蜥皮（灰燼之地裝備材料）</td></tr>
+  <tr><td>特殊能力</td><td>可騎乘（灰燼蜥鞍），全遊戲最快坐騎、跳躍力強，且<strong>能直接跑過熔岩表面</strong></td></tr>
+  <tr><td>弱點</td><td>怕水怕冷——下水和寒冷環境會受傷，別帶去山區或游泳</td></tr>
+</table>
+</div>
+<h3>方法 A：偷蛋孵化（強烈推薦）</h3>
+<ol>
+  <li>在灰燼之地探索時尋找<strong>灰燼蜥巢</strong>，撿取灰燼蜥蛋（很重，一次搬一顆）。</li>
+  <li>帶回基地放在火邊保溫（和雞蛋一樣，顯示「溫暖」即可）。</li>
+  <li>孵出的幼體天生馴化，約 30 分鐘長大。完全不用冒險馴野生的。</li>
+</ol>
+<h3>方法 B：馴化野生成體</h3>
+<ol>
+  <li>先在灰燼之地建立安全據點並清空周邊敵人（骨骸兵、火焰體都會打斷馴化）。</li>
+  <li>用鎬挖深坑或蓋石造圍欄，引灰燼蜥衝撞掉入——牠的衝刺很快，利用地形讓牠衝進來。</li>
+  <li>丟大量生肉，退開等待約 30 分鐘。灰燼之地干擾源多，這是全遊戲最難馴的一隻，能偷蛋就偷蛋。</li>
+</ol>
+<div class="card good">
+  <b class="tag">為什麼值得養</b>
+  裝上灰燼蜥鞍後，牠是灰燼之地的最佳移動工具：速度快、跳得高、能跑過熔岩去搬火鐵（Flametal），還能下令跟隨參戰。繁殖方式是兩隻餵飽後<strong>下蛋</strong>，蛋再孵化，很容易量產一支灰燼騎兵隊。
+</div>
+
+<h2 id="breed">七、繁殖與星級遺傳<span class="zh-en">打造二星牧場</span></h2>
+<h3>繁殖條件（所有物種通用）</h3>
+<ul>
+  <li>兩隻<strong>同種、已馴化</strong>的動物靠在一起。</li>
+  <li>兩隻都處於<strong>吃飽（開心）</strong>狀態——地上隨時保持有食物。</li>
+  <li>附近<strong>同類數量不能太多</strong>：小範圍內同種動物太擠（含幼體，大約超過 4～5 隻）就會停止繁殖。想量產就把圍欄做大，或把成體移到別欄。</li>
+  <li>條件達成時頭上冒<strong>粉紅愛心</strong>，隨後生出幼體（豬／狼／洛克斯直接生幼崽；雞和灰燼蜥是下蛋再孵）。幼體約 30 分鐘長為成體。</li>
+</ul>
+<h3>星級系統</h3>
+<ul>
+  <li>動物分 0★／1★／2★，每多一星<strong>血量與掉落物翻倍</strong>，戰寵傷害也大幅提升。</li>
+  <li>星級會<strong>遺傳</strong>：後代隨機繼承父母其中一方的星級。</li>
+  <li>因此：<strong>2★ × 2★ ＝ 保證 2★ 後代</strong>；2★ × 0★ 則各半機率。標準流程是先辛苦馴到一隻 2★，與普通個體混養，再從後代中挑 2★ 配 2★，兩代就能建立純 2★ 牧場。</li>
+  <li>2★ 野豬在草原野外極稀有（符文石附近慢慢刷）；2★ 狼只在山區夜晚出現（記得防消失）。</li>
+</ul>
+
+<h2 id="faq">八、常見問題（QA）</h2>
+<h3>馴化度一直不動？</h3>
+<p>照順序檢查：① 附近有沒有火源（最常見）② 你是不是站太近又沒潛行 ③ 食物是不是被吃完了 ④ 附近有沒有怪物騷擾 ⑤ 食物是不是隔著牆牠走不到。</p>
+<h3>動物可以過傳送門嗎？</h3>
+<p><strong>不行</strong>，任何動物都不能穿傳送門。跨海搬運要用船：小型動物（豬、狼）下令跟隨或用引導的方式趕上大型船（維京長船），動物站上船就會跟著走；洛克斯太大，通常直接在平原當地建牧場比較實際。</p>
+<h3>已馴化的動物會消失或跑掉嗎？</h3>
+<p>不會 despawn，但會被怪物、襲擊事件、甚至你自己的 AOE 誤傷打死。牧場記得做好圍牆，狼群跟隨進戰場也要有犧牲的心理準備。</p>
+<h3>怎麼殺自己養的動物收皮收肉？</h3>
+<p>一般武器打不了馴化動物（除非你開啟友傷），要用<strong>屠刀（Butcher knife）</strong>：工作台製作，木頭×2＋青銅×2。對著要宰的個體攻擊即可。</p>
+<h3>怎麼幫動物取名字？</h3>
+<p>馴化完成後對牠按 <kbd>E</kbd> 互動即可拍拍並命名，名字會顯示在頭上。</p>
+
+<footer>
+  <p><strong>參考資料：</strong>
+    <a href="https://valheim.fandom.com/wiki/Taming" target="_blank" rel="noopener">Valheim Wiki – Taming</a> ·
+    <a href="https://valheim.fandom.com/zh-tw/wiki/%E9%A6%B4%E5%8C%96" target="_blank" rel="noopener">Valheim Wiki 中文 – 馴化</a> ·
+    <a href="https://www.pcgamesn.com/valheim/animal-taming-breeding" target="_blank" rel="noopener">PCGamesN – Valheim taming</a> ·
+    <a href="https://www.gamesradar.com/valheim-tame-boars-wolves-lox-how-to/" target="_blank" rel="noopener">GamesRadar+ – How to tame</a> ·
+    <a href="https://xgamingserver.com/blog/valheim-taming-guide/" target="_blank" rel="noopener">XGamingServer – Taming Guide</a> ·
+    <a href="https://forum.gamer.com.tw/C.php?bsn=38700&amp;snA=331" target="_blank" rel="noopener">巴哈姆特 – 可馴養動物屬性及掉落物</a>
+  </p>
+  <p>內容基於灰燼之地（Ashlands）版本整理，遊戲更新後細節（配方數值等）可能微調，以遊戲內為準。</p>
+</footer>
+</div>
+</body>
+</html>
